@@ -17,7 +17,7 @@ function say(text, isError) {
   input.setAttribute("aria-invalid", isError ? "true" : "false");
 }
 
-// Pages without the signup form (e.g. marty.html) skip this part.
+// Pages without the signup form skip this part.
 if (form) form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = input.value.trim();

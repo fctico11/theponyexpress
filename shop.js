@@ -82,45 +82,47 @@
     currency: shop.currency || "USD",
     minimumFractionDigits: 0,
   });
+  const shopIsOpen = [...(shop.products || []), ...(shop.perlers || [])].some((product) => product.buyUrl);
+  const status = document.getElementById("shop-status");
+  if (status) status.hidden = shopIsOpen;
 
   function render(list, products, draw, kind) {
     if (!list || !products) return;
     products.forEach((product) => {
-    const item = el("li", `product product--${kind}`);
+      const item = el("li", `product product--${kind}`);
 
-    const art = el("div", "product__art");
-    if (product.image) {
-      const img = el("img");
-      img.src = product.image;
-      img.alt = product.name;
-      img.loading = "lazy";
-      art.append(img);
-    } else {
-      art.append(draw(product));
-    }
-    item.append(art);
+      const art = el("div", "product__art");
+      if (product.image) {
+        const img = el("img");
+        img.src = product.image;
+        img.alt = product.name;
+        img.loading = "lazy";
+        art.append(img);
+      } else {
+        art.append(draw(product));
+      }
+      item.append(art);
 
-    const body = el("div", "product__body");
-    body.append(el("h3", "", product.name));
-    body.append(el("p", "", product.blurb));
+      const body = el("div", "product__body");
+      body.append(el("h3", "", product.name));
+      body.append(el("p", "", product.blurb));
 
-    const foot = el("div", "product__foot");
-    foot.append(el("span", "product__price", money.format(product.price)));
+      if (product.buyUrl) {
+        const foot = el("div", "product__foot");
+        if (Number.isFinite(product.price)) {
+          foot.append(el("span", "product__price", money.format(product.price)));
+        }
 
-    if (product.buyUrl) {
-      const buy = el("a", "btn", "Buy");
-      buy.href = product.buyUrl;
-      buy.setAttribute("aria-label", `Buy ${product.name}`);
-      foot.append(buy);
-    } else {
-      const soon = el("span", "btn", "Coming soon");
-      soon.setAttribute("aria-disabled", "true");
-      foot.append(soon);
-    }
-
-    body.append(foot);
-    item.append(body);
-    list.append(item);
+        const buy = el("a", "btn", "Buy");
+        buy.href = product.buyUrl;
+        buy.setAttribute("aria-label", `Buy ${product.name}`);
+        foot.append(buy);
+        body.append(foot);
+      } else if (shopIsOpen) {
+        body.append(el("p", "product__status", "Coming soon"));
+      }
+      item.append(body);
+      list.append(item);
     });
   }
 

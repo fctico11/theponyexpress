@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=55">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,12 +55,16 @@
         <span class="beads__row" aria-hidden="true"><i class="c-uv"></i><i class="c-acid"></i><b>T</b><b>R</b><b>A</b><b>D</b><b>E</b><i class="c-pink"></i><i class="c-cyan"></i></span>
       </h1>
       <p class="lede">Kandi and perlers, made by hand. Wear it, stack it, then give it to someone at the front.</p>
+      <nav class="shop-hero__browse" aria-label="Shop categories">
+        <a class="btn btn--ghost" href="#kandi">Kandi ↓</a>
+        <a class="btn btn--ghost" href="#perlers-section">Perlers ↓</a>
+      </nav>
+      <p class="shop-hero__status" id="shop-status">Shop preview · Coming soon</p>
     </section>
 
     <!-- PRODUCTS -->
     <section class="shop" id="kandi">
       <div class="section-head">
-        <p class="tag">In stock soon</p>
         <h2>Kandi</h2>
       </div>
       <ul class="products" id="products"></ul>
@@ -78,39 +82,23 @@
     </section>
 
     <!-- NOTES -->
-    <section class="shop-notes">
-      <ol class="chapters">
-        <li>
-          <span class="chapters__no">01</span>
-          <h3>Strung by hand</h3>
-          <p>Every piece is made one bead at a time, so no two come out quite the same.</p>
-        </li>
-        <li>
-          <span class="chapters__no">02</span>
-          <h3>Sent by zebra</h3>
-          <p>Orders go out in the same striped envelopes as the monthly drop.</p>
-        </li>
-        <li>
-          <span class="chapters__no">03</span>
-          <h3>Meant to leave you</h3>
-          <p>Kandi is for trading. Buy one to keep and one to give away.</p>
-        </li>
-      </ol>
-    </section>
+    <p class="shop-notes">Made by hand, one bead at a time. Shipped in our striped envelopes.</p>
 
     <!-- CTA -->
-    <section class="join window">
-      <div class="join__card">
-        <p class="tag">Free kandi exists</p>
-        <h2>Or find Marty</h2>
-        <p>Spot him at a rave, say hi, and he'll reach into his bag for you.</p>
-        <p><a class="btn" href="marty.html#tour">See where he'll be</a></p>
+    <section class="shop-marty window">
+      <div class="shop-marty__card">
+        <div>
+          <p class="tag">Free kandi exists</p>
+          <h2>Or find Marty</h2>
+          <p>Spot him at a rave, say hi, and he'll reach into his bag for you.</p>
+        </div>
+        <a class="btn btn--ghost" href="marty.html#tour">See where he'll be →</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="footer__big">Trade you <span class="hl">later</span>.</p>
+    <p class="footer__big footer__big--shop">Trade you <span class="hl">later</span>.</p>
     <nav aria-label="Footer">
       <a href="index.html">Home</a>
       <a href="drops.html">Drops</a>
@@ -126,8 +114,8 @@
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
 
-  <script src="shop-data.js"></script>
-  <script src="shop.js"></script>
+  <script src="shop-data.js?v=2"></script>
+  <script src="shop.js?v=2"></script>
   <script src="script.js"></script>
 </body>
 </html>

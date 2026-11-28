@@ -11,13 +11,15 @@ window.MARTY = {
   //   event: name of the party or festival
   //   place: venue and/or city
   //   note:  optional one-liner
+  //   status: optional short label for an upcoming stop
   stops: [
     {
       date: "2027-05-14",
       end: "2027-05-23",
       event: "EDC Las Vegas",
       place: "Las Vegas Motor Speedway, NV",
-      note: "Two weekends this year. Which one he's at is still to be confirmed.",
+      note: "Festival dates shown. Marty's weekend is still to be confirmed.",
+      status: "Weekend TBD",
     },
     {
       date: "2026-10-30",

@@ -4,7 +4,7 @@
 //   blurb:  one or two short sentences
 //   price:  number, in dollars
 //   buyUrl: where the Buy button goes, e.g. a Stripe Payment Link.
-//           Leave it "" and the button shows "Coming soon" instead.
+//           Leave it "" for a preview without a price or Buy button.
 //   image:  optional path to a real photo, e.g. "media/shop/single.jpg".
 //           Without one, the page draws the bracelet from the fields below.
 //   beads:  bead colours, repeated around the bracelet
@@ -25,14 +25,14 @@ window.SHOP = {
   products: [
     {
       name: "The Single",
-      blurb: "One strand in house colours. The classic trade.",
+      blurb: "One strand in house colours.",
       price: 4,
       buyUrl: "",
       beads: ["#c6ff1f", "#ff2a93", "#050506", "#f4f2ec"],
     },
     {
       name: "PLUR Single",
-      blurb: "Letter beads up top, stripes all the way round.",
+      blurb: "PLUR letter beads on a zebra-striped single.",
       price: 5,
       buyUrl: "",
       beads: ["#050506", "#f4f2ec"],
@@ -48,7 +48,7 @@ window.SHOP = {
     },
     {
       name: "Stripe Stack",
-      blurb: "Five singles, one in each house colour. Keep two, trade three.",
+      blurb: "Five singles. Keep two, trade three.",
       price: 15,
       buyUrl: "",
       beads: ["#19e6ff", "#7a3bff", "#ff2a93", "#c6ff1f"],
@@ -56,7 +56,7 @@ window.SHOP = {
     },
     {
       name: "The Cuff",
-      blurb: "Three rows, wide and loud. Takes a while to make.",
+      blurb: "Three rows, wide and loud.",
       price: 28,
       buyUrl: "",
       beads: ["#ff2a93", "#c6ff1f", "#7a3bff", "#050506", "#19e6ff"],
@@ -64,7 +64,7 @@ window.SHOP = {
     },
     {
       name: "Mystery Handful",
-      blurb: "Three singles, picked by Marty. No peeking, no swaps.",
+      blurb: "Three singles, picked by Marty. No peeking.",
       price: 10,
       buyUrl: "",
       beads: ["#7a3bff", "#19e6ff", "#f4f2ec", "#ff2a93", "#c6ff1f", "#050506"],
@@ -74,7 +74,7 @@ window.SHOP = {
   perlers: [
     {
       name: "Marty Perler",
-      blurb: "The carrier himself, in fused beads. Hang him off a single.",
+      blurb: "The carrier himself, in fused beads.",
       price: 8,
       buyUrl: "",
       colours: { k: "#050506", w: "#f4f2ec", p: "#ff2a93" },
@@ -179,7 +179,7 @@ window.SHOP = {
     },
     {
       name: "Your Design",
-      blurb: "Send an idea, get it back in beads. Simple shapes work best.",
+      blurb: "Your idea in fused beads. Simple shapes work best.",
       price: 12,
       buyUrl: "",
       colours: { c: "#19e6ff" },

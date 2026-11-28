@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
       <a href="shop.html">Shop</a>
       <a href="dancefloor.html">Dancefloor</a>
       <a href="arttent.html">Submit art</a>
-      <a class="btn btn--small" href="index.html#join">Join the waitlist</a>
+      <a class="btn btn--small" href="#join">Join the waitlist</a>
     </nav>
   </header>
 
@@ -67,7 +67,7 @@
       <p class="lede">He's a zebra finger puppet. He goes to raves. People kept coming over to say hi, so we gave him a mail route.</p>
       <div class="hero__actions">
         <a class="btn" href="#spot">Spot him, get loot</a>
-        <a class="btn btn--ghost" href="#tour">See where he'll be</a>
+        <a class="btn btn--ghost vortex__dates" href="#tour">See where he'll be →</a>
       </div>
     </section>
 
@@ -82,49 +82,47 @@
         <li>
           <span class="chapters__no">01</span>
           <h3>A puppet walks into a rave</h3>
-          <p>Marty is a zebra finger puppet. He started coming along to raves on one finger, held up above the crowd. No big plan. He just liked the music, and the view from up there.</p>
+          <p>Marty started out above the crowd, riding on one finger. No big plan. He just liked the music and the view from up there.</p>
         </li>
         <li>
           <span class="chapters__no">02</span>
           <h3>People kept coming over</h3>
-          <p>Strangers pointed, laughed and came over to say hi. Nobody's in a bad mood around a zebra in sunglasses. He turned out to be the easiest way to meet people on a dancefloor, and a pretty good reminder of what PLUR is meant to feel like.</p>
+          <p>Strangers pointed, laughed, and came over to say hi. Nobody's in a bad mood around a zebra in sunglasses. On a packed dancefloor, he made it easy to meet people.</p>
         </li>
         <li>
           <span class="chapters__no">03</span>
           <h3>Then he got a job</h3>
-          <p>The music always stops eventually, but Marty wasn't ready to let that go. He wanted a way to keep those connections going after the lights came up, so now he carries the mail for The Zebra Express. He still goes out. If you see stripes above the crowd, that's him.</p>
-          <p>Express mail used to run on ponies. Marty figured stripes were faster, and by the time anyone argued he'd already done the whole route twice.</p>
+          <p>Marty wanted to keep those connections going after the lights came up. So now he carries the mail for The Zebra Express. If you see stripes above the crowd, that's still him.</p>
         </li>
       </ol>
     </section>
 
-    <!-- SPOT MARTY -->
+    <!-- DANCING MARTY -->
     <section class="dance" id="dance">
       <div class="dance__copy">
         <p class="tag">Caught on the floor</p>
         <h2>He shuffles.</h2>
-        <p>Give him four counts and some room. Drag to spin him round, and set the tempo yourself.</p>
-        <div class="dance__controls" id="dance-controls" hidden>
-          <button class="btn btn--ghost" id="dance-toggle" type="button">Pause</button>
-          <label class="dance__speed">
-            <span>Tempo <output id="dance-speed-out" for="dance-speed">1×</output></span>
-            <input type="range" id="dance-speed" min="0.25" max="2.5" step="0.25" value="1" list="dance-speeds">
-            <span class="dance__ends" aria-hidden="true"><i>Slower</i><i>Faster</i></span>
-          </label>
-          <datalist id="dance-speeds"><option value="1"></option></datalist>
-        </div>
-
-        <div class="tune">
-          <p class="tag">His shuffle tune</p>
-          <p class="tune__title"><strong>Free Your Mind</strong> <span>Prospa, Cloonee &amp; Sybil</span></p>
-          <button class="btn" id="tune-load" type="button" data-track="6TWbY1dq8eYtFiMiGdBlOa">Play the tune</button>
-          <p class="tune__fine" id="tune-fine">Plays through Spotify's player, which loads when you press the button.</p>
-          <div class="tune__player" id="tune-player" hidden></div>
-          <noscript><p class="tune__fine"><a href="https://open.spotify.com/track/6TWbY1dq8eYtFiMiGdBlOa">Listen on Spotify</a></p></noscript>
-        </div>
+        <p>Give him four counts and some room. Drag to turn him, or use the arrow keys when the stage is focused.</p>
       </div>
       <div class="dance__stage" id="dance-stage" tabindex="0" role="img" aria-label="A 3D animation of Marty the zebra doing a shuffle dance. Use the left and right arrow keys to turn him.">
         <p class="dance__status" id="dance-status" role="status">Marty's warming up…</p>
+      </div>
+      <div class="dance__controls" id="dance-controls" hidden>
+        <button class="btn btn--ghost" id="dance-toggle" type="button">Pause</button>
+        <label class="dance__speed">
+          <span>Tempo <output id="dance-speed-out" for="dance-speed">1×</output></span>
+          <input type="range" id="dance-speed" min="0.25" max="2.5" step="0.25" value="1" list="dance-speeds">
+          <span class="dance__ends" aria-hidden="true"><i>Slower</i><i>Faster</i></span>
+        </label>
+        <datalist id="dance-speeds"><option value="1"></option></datalist>
+      </div>
+      <div class="tune">
+        <p class="tag">His shuffle tune</p>
+        <p class="tune__title"><strong>Free Your Mind</strong> <span>Prospa, Cloonee &amp; Sybil</span></p>
+        <button class="btn" id="tune-load" type="button" data-track="6TWbY1dq8eYtFiMiGdBlOa">Play the tune</button>
+        <p class="tune__fine" id="tune-fine">Loads a compact Spotify player.</p>
+        <div class="tune__player" id="tune-player" hidden></div>
+        <noscript><p class="tune__fine"><a href="https://open.spotify.com/track/6TWbY1dq8eYtFiMiGdBlOa">Listen on Spotify</a></p></noscript>
       </div>
     </section>
 
@@ -132,24 +130,24 @@
       <div class="spot__head">
         <p class="tag">Bounty</p>
         <h2>Spot him. Get loot.</h2>
-        <p>Marty carries a small bag. Find him at a rave, come up and say hi, and something from it is yours. What's in the bag? Not telling. That's the point.</p>
+        <p>Find Marty at a rave and say hi. He's got a little bag of surprises.</p>
       </div>
 
       <ol class="spot__steps">
         <li>
           <span>1</span>
-          <h3>Check his dates</h3>
-          <p>He posts where he's heading next, right below.</p>
+          <h3><a href="#tour">Check his dates</a></h3>
+          <p>Find out where he's heading next.</p>
         </li>
         <li>
           <span>2</span>
           <h3>Look up</h3>
-          <p>He's small. He'll be on a finger, above the crowd, probably near the front.</p>
+          <p>Look for stripes above the crowd, probably near the front.</p>
         </li>
         <li>
           <span>3</span>
           <h3>Say hi</h3>
-          <p>Come up and say hello. He'll reach into the bag. No hints.</p>
+          <p>He'll pull something out of the bag for you. No hints.</p>
         </li>
       </ol>
 
@@ -167,7 +165,7 @@
 
       <div class="section-head tour__been">
         <p class="tag">Sightings · confirmed</p>
-        <h2>Where he's been</h2>
+        <h3>Where he's been</h3>
       </div>
       <ol class="sets" id="been"></ol>
       <p class="tour__empty" id="been-empty" hidden>His logbook is being typed up.</p>
@@ -182,15 +180,44 @@
         <h2>Marty in the wild</h2>
       </div>
       <div class="gallery" id="gallery"></div>
+      <div class="gallery__nav" id="gallery-nav" role="group" aria-label="Gallery controls" hidden>
+        <button class="btn btn--ghost" type="button" id="gallery-prev" aria-label="Previous gallery item" aria-controls="gallery">←</button>
+        <p id="gallery-count" aria-live="polite"></p>
+        <button class="btn btn--ghost" type="button" id="gallery-next" aria-label="Next gallery item" aria-controls="gallery">→</button>
+      </div>
     </section>
 
     <!-- CTA -->
-    <section class="join window">
+    <section class="join window" id="join">
       <div class="join__card">
-        <p class="tag">He also delivers</p>
-        <h2>Get his mail</h2>
-        <p>One envelope a month, one sound per drop, carried to your door by the zebra himself.</p>
-        <p><a class="btn" href="index.html#join">Join the waitlist</a></p>
+        <div class="join__ask" id="join-ask">
+          <p class="tag">He also delivers</p>
+          <h2>Get his mail</h2>
+          <p>Express mail used to run on ponies. Marty figured stripes were faster, and by the time anyone argued he'd already done the whole route twice.</p>
+          <p>Leave your email and we'll let you know when subscriptions open for <strong>Origins of Rave</strong>.</p>
+          <form class="signup" id="signup" novalidate>
+            <label for="email">Email address</label>
+            <div class="signup__row">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="signup__msg" id="signup-msg" role="status" aria-live="polite"></p>
+            <p class="signup__note" id="signup-note">A few letters a year, never spam. Leave whenever you like. <a href="faq.html">Read the FAQ</a> · <a href="#privacy" data-modal="privacy">Privacy</a></p>
+          </form>
+        </div>
+        <div class="join__done" id="join-done" hidden>
+          <p class="tag">Guest list confirmed</p>
+          <h2 tabindex="-1">You're in.</h2>
+          <div class="join__party">
+            <div class="flipbook">
+              <div class="flipbook__frames" role="img" aria-label="Cartoon Marty doing a happy shuffle"></div>
+            </div>
+            <div class="join__hype">
+              <p>You're on the list for <strong>Origins of Rave</strong>. Watch your inbox for the signup link when subscriptions open.</p>
+              <p class="join__next"><a href="drops.html">See what's dropping →</a></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -206,7 +233,7 @@
       <a href="arttent.html">Submit art</a>
       <a href="faq.html">FAQ</a>
       <a href="#privacy" data-modal="privacy">Privacy</a>
-      <a href="index.html#join">Join</a>
+      <a href="#join">Join</a>
       <a class="footer__ig" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank">Instagram @thezebraexpress</a>
     </nav>
     <p class="footer__fine">© 2026 The Zebra Express.</p>
@@ -219,8 +246,8 @@
     } }
   </script>
   <script type="module" src="marty-dance.js"></script>
-  <script src="marty-data.js"></script>
-  <script src="marty.js"></script>
+  <script src="marty-data.js?v=2"></script>
+  <script src="marty.js?v=4"></script>
   <script src="script.js"></script>
 </body>
 </html>

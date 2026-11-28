@@ -55,7 +55,7 @@
     return li;
   }
 
-  function fill(listId, emptyId, items, kind) {
+  function fill(listId, emptyId, items, getKind) {
     const list = document.getElementById(listId);
     const empty = document.getElementById(emptyId);
     if (!list) return;
@@ -64,11 +64,11 @@
       if (empty) empty.hidden = false;
       return;
     }
-    items.forEach((s) => list.append(row(s, kind)));
+    items.forEach((stop) => list.append(row(stop, getKind(stop))));
   }
 
-  fill("upcoming", "upcoming-empty", upcoming, "Heading there");
-  fill("been", "been-empty", been, "Spotted");
+  fill("upcoming", "upcoming-empty", upcoming, (stop) => stop.status || "Heading there");
+  fill("been", "been-empty", been, () => "Spotted");
 
   // ---- Gallery -------------------------------------------------------------
 
@@ -77,12 +77,53 @@
 
   const media = data.media || [];
 
+  function setupGalleryNavigation() {
+    const nav = document.getElementById("gallery-nav");
+    const slides = Array.from(gallery.children);
+    if (!nav || slides.length < 2) return;
+
+    const previous = document.getElementById("gallery-prev");
+    const next = document.getElementById("gallery-next");
+    const count = document.getElementById("gallery-count");
+    const mobile = window.matchMedia("(max-width: 860px)");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = -1;
+
+    function sync() {
+      if (!mobile.matches) return;
+      const step = slides[1].offsetLeft - slides[0].offsetLeft;
+      if (step <= 0) return;
+      const current = Math.max(0, Math.min(slides.length - 1, Math.round(gallery.scrollLeft / step)));
+      if (current === active) return;
+
+      slides[active]?.querySelector("video")?.pause();
+      active = current;
+      count.textContent = `${active + 1} of ${slides.length}`;
+      previous.setAttribute("aria-disabled", String(active === 0));
+      next.setAttribute("aria-disabled", String(active === slides.length - 1));
+    }
+
+    function go(direction) {
+      const slide = slides[active + direction];
+      if (!slide) return;
+      gallery.scrollTo({ left: slide.offsetLeft, behavior: reduceMotion.matches ? "instant" : "smooth" });
+    }
+
+    previous.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    gallery.addEventListener("scroll", sync, { passive: true });
+    mobile.addEventListener("change", sync);
+    nav.hidden = false;
+    sync();
+  }
+
   if (!media.length) {
     ["Photo coming soon", "Video coming soon", "Photo coming soon"].forEach((label) => {
       const fig = el("figure", "gallery__item gallery__item--empty");
       fig.append(el("div", "gallery__blank", label));
       gallery.append(fig);
     });
+    setupGalleryNavigation();
     return;
   }
 
@@ -107,6 +148,7 @@
     if (item.caption) fig.append(el("figcaption", "", item.caption));
     gallery.append(fig);
   });
+  setupGalleryNavigation();
 })();
 
 // The tune: Spotify's player is only loaded once someone asks for it, so the
@@ -117,12 +159,13 @@
   const fine = document.getElementById("tune-fine");
   if (!button || !holder) return;
   const track = button.dataset.track;
+  const playerHeight = 80;
 
   function plainPlayer() {
     const frame = document.createElement("iframe");
     frame.src = `https://open.spotify.com/embed/track/${track}?theme=0`;
     frame.title = "Free Your Mind by Prospa, Cloonee and Sybil, on Spotify";
-    frame.height = "152";
+    frame.height = String(playerHeight);
     frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     holder.replaceChildren(frame);
   }
@@ -130,14 +173,14 @@
   button.addEventListener("click", () => {
     button.hidden = true;
     holder.hidden = false;
-    fine.textContent = "If it doesn't start, press play on the player. Spotify plays a preview unless you're signed in.";
+    fine.textContent = "Press play if it doesn't start automatically.";
 
     // Spotify's embed script lets us start playback straight away; if it
     // can't load, fall back to their ordinary player.
     const slot = document.createElement("div");
     holder.append(slot);
     window.onSpotifyIframeApiReady = (api) => {
-      api.createController(slot, { uri: `spotify:track:${track}`, height: 152, theme: "dark" }, (player) => {
+      api.createController(slot, { uri: `spotify:track:${track}`, height: playerHeight, theme: "dark" }, (player) => {
         player.addListener("ready", () => player.play());
       });
     };
