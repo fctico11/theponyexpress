@@ -224,7 +224,50 @@ function trip(canvas, sections) {
       return col;
     }
 
+    float frequencyBand(vec2 point, float travel, float phase, float lift) {
+      float wave = 0.5 + lift + 0.23 * sin(point.x * 7.0 - travel + phase);
+      float distanceToWave = abs(point.y - wave);
+      return 0.28 * exp(-17.0 * distanceToWave)
+           + 0.23 * (1.0 - smoothstep(0.003, 0.032, distanceToWave));
+    }
+
+    vec3 frequency() {
+      vec2 point = gl_FragCoord.xy / u_res;
+      float seconds = u_time - 40.0;
+      float travel = 0.8 + seconds * 0.23;
+      // The three phases meet about every 28 seconds.
+      float spread = cos(seconds * 0.1122);
+      vec3 color = vec3(0.018, 0.014, 0.035);
+      color += vec3(0.08, 0.78, 1.0) * frequencyBand(point, travel, spread * 1.75, spread * 0.15);
+      color += vec3(1.0, 0.11, 0.51) * frequencyBand(point, travel, spread * -1.55, spread * -0.15);
+      color += vec3(0.55, 0.25, 1.0) * frequencyBand(point, travel, spread * 0.36, spread * 0.035);
+      return color;
+    }
+
+    // A step sequencer viewed through a slow-moving playhead.
+    vec3 acidSequencer() {
+      vec2 uv = gl_FragCoord.xy / u_res;
+      float columns = u_res.x / u_res.y > 1.0 ? 24.0 : 12.0;
+      vec2 pattern = vec2(uv.x * columns, uv.y * 8.0);
+      vec2 stepNumber = floor(pattern);
+      vec2 cell = fract(pattern);
+      float grid = max(1.0 - smoothstep(0.0, 0.035, cell.x),
+                       1.0 - smoothstep(0.0, 0.024, cell.y));
+      float playhead = fract((u_time - 40.0) / 18.0 + 0.15);
+      float scan = exp(-22.0 * abs(fract(uv.x - playhead + 0.5) - 0.5));
+      float note = hash(stepNumber + 7.0);
+      float pad = step(0.72, note)
+                * smoothstep(0.12, 0.19, cell.x) * (1.0 - smoothstep(0.81, 0.88, cell.x))
+                * smoothstep(0.29, 0.36, cell.y) * (1.0 - smoothstep(0.64, 0.71, cell.y));
+      vec3 green = vec3(0.66, 0.95, 0.15);
+      vec3 amber = vec3(0.98, 0.49, 0.10);
+      vec3 color = vec3(0.024, 0.038, 0.016) + green * (0.045 * grid + 0.105 * scan);
+      return color + mix(green, amber, step(0.93, note)) * pad * (0.25 + 0.25 * scan);
+    }
+
     void main() {
+      if (u_mode > 6.5) { gl_FragColor = vec4(acidSequencer(), 1.0); return; }
+      if (u_mode > 5.5) { gl_FragColor = vec4(frequency(), 1.0); return; }
       if (u_mode > 3.5 && u_mode < 4.5) { gl_FragColor = vec4(pyro(), 1.0); return; }
       vec2 p = 1.35 * (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
       float t = u_time * 0.11;
@@ -360,8 +403,8 @@ function trip(canvas, sections) {
   const uRes = gl.getUniformLocation(prog, "u_res");
   const uTime = gl.getUniformLocation(prog, "u_time");
   const uMouse = gl.getUniformLocation(prog, "u_mouse");
-  // <canvas id="trip" data-mode="spiral"> "beads", "floor", "pyro" or "kaleido" switches the pattern.
-  gl.uniform1f(gl.getUniformLocation(prog, "u_mode"), ({ spiral: 1, beads: 2, floor: 3, pyro: 4, kaleido: 5 })[canvas.dataset.mode] || 0);
+  const modes = { spiral: 1, beads: 2, floor: 3, pyro: 4, kaleido: 5, frequency: 6, acid: 7 };
+  gl.uniform1f(gl.getUniformLocation(prog, "u_mode"), modes[canvas.dataset.mode] || 0);
 
   const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
   window.addEventListener("pointermove", (e) => {

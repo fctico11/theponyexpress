@@ -12,20 +12,18 @@
     return e;
   };
 
-  // ---- the smiley's flowing colours stop for anyone who asks for less motion
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll("svg.smiley").forEach((svg) => svg.pauseAnimations && svg.pauseAnimations());
-  }
-
   // ---- the teaser
   document.querySelectorAll("[data-drop-no]").forEach((n) => { n.textContent = cur.no; });
   document.querySelectorAll("[data-drop-title]").forEach((element) => { element.textContent = cur.title; });
   $("drop-title").textContent = cur.title;
+  $("drop-edition").textContent = cur.edition || "The Zebra Express presents";
   $("drop-kicker").textContent = cur.kicker;
   const blurb = $("drop-blurb");
-  cur.blurb.forEach((p) => blurb.append(el("p", null, p)));
+  blurb.replaceChildren(...cur.blurb.map((p) => el("p", null, p)));
   const list = $("drop-chapters");
-  cur.chapters.forEach((c, i) => {
+  const chapters = cur.chapters || [];
+  list.parentElement.hidden = chapters.length === 0;
+  chapters.forEach((c, i) => {
     const li = el("li");
     li.append(el("span", "tracklist__no", String(i + 1).padStart(2, "0")), el("span", "tracklist__name", c));
     list.append(li);
@@ -52,7 +50,7 @@
       parts.m.textContent = String(Math.floor(s / 60) % 60).padStart(2, "0");
       parts.s.textContent = String(s % 60).padStart(2, "0");
       if (left <= 0) {
-        when.textContent = `Drop ${cur.no} is on its way`;
+        when.textContent = `Issue ${cur.no} is on its way`;
         clock.hidden = true;
         return;
       }
@@ -66,7 +64,7 @@
   const past = $("drop-past");
   if (!data.past.length) {
     past.closest(".archive").classList.add("archive--empty");
-    past.append(el("p", "archive__empty", `Drop ${cur.no} is the first.`));
+    past.append(el("p", "archive__empty", `Issue ${cur.no} is the first.`));
     return;
   }
   const ul = el("ul", "archive__list");
