@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=74">
+  <link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -174,6 +174,10 @@
       </div>
       <ol class="sets" id="been"></ol>
       <p class="tour__empty" id="been-empty" hidden>His logbook is being typed up.</p>
+      <details class="tour__archive" id="been-archive" hidden>
+        <summary><span>Show earlier sightings</span><span>Hide earlier sightings</span></summary>
+        <ol class="sets" id="been-earlier" start="4"></ol>
+      </details>
 
       <noscript><p class="tour__empty">Marty's dates need JavaScript to load.</p></noscript>
     </section>
@@ -256,8 +260,8 @@
     } }
   </script>
   <script type="module" src="marty-dance.js"></script>
-  <script src="marty-data.js?v=2"></script>
-  <script src="marty.js?v=4"></script>
+  <script src="marty-data.js?v=3"></script>
+  <script src="marty.js?v=5"></script>
   <script src="script.js?v=8"></script>
 </body>
 </html>

@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=71">
-  <link rel="stylesheet" href="acid.css">
-  <script defer src="acid.js"></script>
+  <link rel="stylesheet" href="acid.css?v=3">
+  <script defer src="acid.js?v=5"></script>
 </head>
 <body class="acid-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,14 +28,22 @@
         <h1 id="lab-title">Hear the <em>squelch.</em></h1>
         <p>That rubbery, vowel-like bend is the sound of acid. Play the loop and listen for the bright bite at the start of each note and the way some notes glide into the next.</p>
         <div class="lab-actions">
-          <button class="lab-btn lab-btn--primary lab-play" type="button">▶ Play the acid loop</button>
+          <button class="lab-btn lab-btn--primary lab-play" type="button" aria-keyshortcuts="Space" aria-describedby="play-shortcut">▶ Play the acid loop</button>
+          <span class="lab-shortcut" id="play-shortcut"><kbd>Space</kbd> to play or pause</span>
           <a class="lab-link" href="#instrument">Explore the synth ↓</a>
         </div>
       </div>
       <div class="lab-scope">
-        <p class="lab-scope__label"><span>Bass signal</span><span id="scope-status">Stopped</span></p>
+        <div class="lab-scope__label">
+          <ul class="lab-scope__legend" aria-label="Waveform legend">
+            <li class="lab-scope__bass">Bass</li>
+            <li class="lab-scope__drums">Drums</li>
+          </ul>
+          <span id="scope-status">Stopped</span>
+        </div>
         <canvas id="acid-scope" width="720" height="300" aria-hidden="true"></canvas>
-        <details class="lab-detail"><summary>What am I looking at?</summary><p>This is a picture of the bass as it plays. A flat line means silence. The shape wobbles as the note changes. The drums are separate, so you can see what the bass is doing even with the beat on.</p></details>
+        <details class="lab-detail"><summary>What am I looking at?</summary><p>The green line shows the bass and the pink line shows the drums. A flat line means that part is silent. Play the bass loop first, then load a starter beat to see the drum hits show up on their own line.</p></details>
+        <details class="lab-detail"><summary>Playing but no sound?</summary><p>Turn up the lab’s Volume and your phone’s media volume while the loop plays. On an iPhone, try turning off Silent Mode and opening the page directly in Safari. If you see the bass signal moving, check where your phone is sending the audio, such as Bluetooth headphones.</p></details>
       </div>
     </section>
 
@@ -54,7 +62,7 @@
           <button class="lab-btn lab-reset" type="button" id="reset">Reset demo</button>
         </div>
         <details class="lab-detail"><summary>Play, tempo, volume, and reset</summary><dl>
-          <dt>Play / Stop</dt><dd>Start the pattern from step 1 or stop the sound. While it plays, the lit step shows where you are in the loop.</dd>
+          <dt>Play / Pause</dt><dd>Press Space anywhere in the lab to play or pause, even while adjusting the synth. While you’re typing, Space works as usual. Use Enter to activate buttons and checkboxes. The lit step shows where you are in the loop.</dd>
           <dt>Tempo</dt><dd>BPM means beats per minute. The higher the number, the faster everything plays. At 120 BPM, you hear two beats a second.</dd>
           <dt>Bass on</dt><dd>Mute the bass to work on your drums by themselves. Your notes stay in the pattern.</dd>
           <dt>Volume</dt><dd>Turn the whole lab up or down. It does not change what you have programmed.</dd>
@@ -63,16 +71,25 @@
 
         <div class="lab-circuit">
           <fieldset class="lab-module lab-module--osc">
-            <legend>Oscillator</legend>
+            <legend>Oscillators</legend>
             <svg class="lab-wave" viewBox="0 0 140 36" fill="none" aria-hidden="true" focusable="false">
               <path class="lab-wave__guide" d="M0 18h140"/>
               <path id="wave-path" d="M1 28 27 8v20L54 8v20L81 8v20l27-20v20l27-20v20"/>
             </svg>
-            <div class="lab-waveforms">
+            <div class="lab-waveforms" role="group" aria-label="Main oscillator waveform">
               <label><input type="radio" name="waveform" value="sawtooth" checked> Saw</label>
               <label><input type="radio" name="waveform" value="square"> Square</label>
+              <label><input type="radio" name="waveform" value="triangle"> Triangle</label>
             </div>
-            <details class="lab-detail"><summary>Saw vs. square</summary><p>The oscillator makes the raw note. Saw is buzzy and bright. Square has a hollower sound. Switch between them while the same notes play and listen for the difference.</p></details>
+            <div class="lab-controls">
+              <div><label for="sub-level">Sub oscillator level</label><output for="sub-level" aria-hidden="true"></output><input id="sub-level" type="range" min="0" max="100" value="0"></div>
+            </div>
+            <div class="lab-waveforms" role="group" aria-label="Sub oscillator waveform">
+              <label><input type="radio" name="sub-waveform" value="sine" checked> Sub sine</label>
+              <label><input type="radio" name="sub-waveform" value="triangle"> Sub triangle</label>
+            </div>
+            <details class="lab-detail"><summary>Saw, square, and triangle</summary><p>The main oscillator makes the raw note. Saw is bright and buzzy, square sounds hollow, and triangle is softer. Switch shapes while the same notes play to hear what changes.</p></details>
+            <details class="lab-detail"><summary>What does the sub oscillator do?</summary><p>It follows the same notes and slides one octave lower. Turn up its level to hear the extra layer. Sine gives you a smooth low tone. Triangle adds a little edge.</p></details>
           </fieldset>
           <fieldset class="lab-module lab-module--filter">
             <legend>Low-pass filter</legend>
@@ -91,17 +108,16 @@
             <legend>Envelope &amp; accent</legend>
             <svg class="lab-wave" viewBox="0 0 140 36" fill="none" aria-hidden="true" focusable="false">
               <path class="lab-wave__guide" d="M0 28h140"/>
-              <path id="accent-curve" class="lab-wave__accent"/>
               <path id="envelope-curve"/>
             </svg>
             <div class="lab-controls">
-              <div><label for="envelope">Envelope</label><output for="envelope" aria-hidden="true"></output><input id="envelope" type="range" min="0" max="100" value="72"></div>
+              <div><label for="attack">Attack</label><output for="attack" aria-hidden="true"></output><input id="attack" type="range" min="0" max="100" value="8"></div>
               <div><label for="decay">Decay</label><output for="decay" aria-hidden="true"></output><input id="decay" type="range" min="0" max="100" value="38"></div>
               <div><label for="accent">Accent</label><output for="accent" aria-hidden="true"></output><input id="accent" type="range" min="0" max="100" value="67"></div>
             </div>
-            <details class="lab-detail"><summary>What is an envelope?</summary><p>It is a shape that changes over time. Here it opens the filter when a new note hits. Turn Envelope up for a bigger jump in brightness at the start of each note.</p></details>
-            <details class="lab-detail"><summary>What does decay change?</summary><p>Decay is how long the bright part takes to fall back down. Short decay gives you a quick “tik.” Longer decay lets the sound ring brighter for longer.</p></details>
-            <details class="lab-detail"><summary>How does accent work?</summary><p>Accent makes marked notes hit louder and brighter. Mark a step with A first, then turn this control up to hear that note jump out of the pattern.</p></details>
+            <details class="lab-detail"><summary>What does attack do?</summary><p>Attack controls how quickly the filter opens when a note starts. A short attack gives you an immediate bite. A longer attack makes the brightness swell in.</p></details>
+            <details class="lab-detail"><summary>What does decay change?</summary><p>Decay controls how quickly the filter closes again after the note reaches its brightest point. A short decay makes a quick stab. A longer decay keeps the note brighter for longer.</p></details>
+            <details class="lab-detail"><summary>How does accent work?</summary><p>Accent adjusts the volume boost on marked notes. Mark a step with A, then turn Accent up to make that note louder.</p></details>
           </fieldset>
         </div>
 
@@ -110,7 +126,7 @@
             <h3>Bassline</h3>
             <label>Loop length <select id="length"><option value="4">4 steps</option><option value="8">8 steps</option><option value="16" selected>16 steps</option></select></label>
           </div>
-          <p class="lab-hint" id="step-help">Choose a step to edit its note, accent, or slide.</p>
+          <p class="lab-hint" id="step-help">Tap a step to select it, or drag it up or down to raise or lower its pitch.</p>
           <div class="lab-steps" id="steps" role="group" aria-label="Sixteenth-note steps" aria-describedby="step-help"></div>
           <fieldset class="lab-step-edit">
             <legend id="edit-title">Step 1</legend>
@@ -120,23 +136,32 @@
             <label><input type="checkbox" id="step-slide"> Slide to next</label>
           </fieldset>
           <details class="lab-detail"><summary>Steps, notes, rests, and slides</summary><dl>
-            <dt>Step and loop length</dt><dd>Each step is one of four equal pieces of a beat. Four steps make one beat. Sixteen steps make four beats, or one bar here. Loop length is where the pattern starts over.</dd>
+            <dt>Step and loop length</dt><dd>Four steps make one beat. Sixteen steps make four beats, or one bar here. Loop length is where the pattern starts over.</dd>
             <dt>Play note</dt><dd>Turn it off to create a rest, a pocket of silence where a note could have played.</dd>
-            <dt>Pitch</dt><dd>How high or low the note sounds. C3 is an octave above C2, so it sounds like the same note in a higher register.</dd>
+            <dt>Pitch</dt><dd>How high or low the note sounds. Drag the step or use the Pitch menu. Dragging a rest turns it into a note.</dd>
             <dt>Accent (A)</dt><dd>Put extra emphasis on this note, like leaning on a word when speaking.</dd>
             <dt>Slide (↗)</dt><dd>Glide from this note into the next. Both neighboring steps need to play a note for you to hear it.</dd>
           </dl></details>
         </div>
         <section class="lab-drums" aria-labelledby="drums-title">
-          <div class="lab-sequence__head"><h3 id="drums-title">Drum machine</h3><button class="lab-btn" type="button" id="starter-beat">Load a starter beat</button></div>
+          <div class="lab-sequence__head">
+            <h3 id="drums-title">Drum machine</h3>
+            <div class="lab-drum-controls">
+              <label for="swing">Swing <input id="swing" type="range" min="50" max="67" value="50"><output id="swing-value" for="swing" aria-hidden="true">50%</output></label>
+              <button class="lab-btn" type="button" id="starter-beat">Load a starter beat</button>
+            </div>
+          </div>
           <p class="lab-hint" id="drum-help">Tap a step to place or remove a hit. Hits in the same column play together.</p>
           <div id="drum-lanes" aria-describedby="drum-help"></div>
-          <details class="lab-detail"><summary>Kick, snare, clap, and layering</summary><dl>
+          <details class="lab-detail"><summary>Drum sounds, swing, and layering</summary><dl>
             <dt>Kick</dt><dd>The low thump that anchors the beat. Try steps 1, 5, 9, and 13, one kick at the start of each beat.</dd>
             <dt>Snare</dt><dd>A short, sharp crack. Try steps 5 and 13, the second and fourth beats, for a backbeat.</dd>
             <dt>Clap</dt><dd>A snappy burst that sounds like hands clapping together. Put it on the snare steps for a thicker hit, or move it to a gap for a little surprise.</dd>
+            <dt>Closed hi-hat</dt><dd>A short, tight tick. Try steps 2, 4, 6, and 8 to hear it between the bigger hits.</dd>
+            <dt>Open hi-hat</dt><dd>A brighter, longer hiss. Try steps 3, 7, 11, and 15, halfway between the kicks.</dd>
+            <dt>Swing</dt><dd>50% spaces the steps evenly. Turn it up to delay every second step a little. The bass and drums swing together.</dd>
             <dt>Layer</dt><dd>Any drum step can play with the bass or another drum. Use the on checkbox to hear the pattern with or without that drum. Muting keeps its steps ready to bring back.</dd>
-            <dt>Starter beat</dt><dd>Fills the drum lanes with a ready-made groove. It leaves your bassline alone.</dd>
+            <dt>Starter beat</dt><dd>Fills the drum lanes with a ready-made groove and sets swing to 56%. Your bass notes stay where you put them.</dd>
           </dl></details>
         </section>
         <p class="lab-feedback" id="audio-feedback" role="status"></p>

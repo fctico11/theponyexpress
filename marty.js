@@ -30,7 +30,9 @@
 
   // A festival counts as upcoming until its last day has passed.
   const upcoming = stops.filter((s) => s.until >= today).sort((a, b) => a.when - b.when);
-  const been = stops.filter((s) => s.until < today).sort((a, b) => b.when - a.when);
+  const completed = stops.filter((s) => s.until < today).sort((a, b) => b.when - a.when);
+  const yearOf = (stop) => stop.year ?? stop.when.getFullYear();
+  const been = [...completed, ...(data.archive || [])].sort((a, b) => yearOf(b) - yearOf(a));
 
   const dayMonth = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short" });
 
@@ -38,11 +40,15 @@
     const li = el("li");
 
     const time = el("time", "sets__time");
-    time.dateTime = stop.date;
-    time.append(dayMonth.format(stop.when).toUpperCase());
-    const year = String(stop.until.getFullYear());
-    const multiDay = stop.until > stop.when;
-    time.append(el("small", "", multiDay ? `to ${dayMonth.format(stop.until).toUpperCase()} ${year}` : year));
+    if (stop.year) {
+      time.dateTime = time.textContent = String(stop.year);
+    } else {
+      time.dateTime = stop.date;
+      time.append(dayMonth.format(stop.when).toUpperCase());
+      const year = String(stop.until.getFullYear());
+      const multiDay = stop.until > stop.when;
+      time.append(el("small", "", multiDay ? `to ${dayMonth.format(stop.until).toUpperCase()} ${year}` : year));
+    }
     li.append(time);
 
     const body = el("div");
@@ -68,7 +74,15 @@
   }
 
   fill("upcoming", "upcoming-empty", upcoming, (stop) => stop.status || "Heading there");
-  fill("been", "been-empty", been, () => "Spotted");
+  const recentLimit = 3;
+  const spotted = () => "Spotted";
+  fill("been", "been-empty", been.slice(0, recentLimit), spotted);
+
+  const archive = document.getElementById("been-archive");
+  if (archive && been.length > recentLimit) {
+    fill("been-earlier", null, been.slice(recentLimit), spotted);
+    archive.hidden = false;
+  }
 
   // ---- Gallery -------------------------------------------------------------
 

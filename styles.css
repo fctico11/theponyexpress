@@ -501,6 +501,14 @@ a { color: inherit; }
 .ticker span::after { content: "✶"; margin: 0 1.5rem; color: var(--pink); }
 @keyframes slide { to { transform: translateX(-50%); } }
 
+.ticker__group:nth-child(n + 3) { display: none; }
+@media (min-width: 861px) {
+  .ticker--compact .ticker__track { animation-name: ticker-loop; animation-duration: var(--ticker-duration, 30s); }
+  .ticker--compact .ticker__group { display: flex; flex: none; min-width: 0; justify-content: flex-start; }
+  .ticker--compact span::after { margin-inline: clamp(1rem, 1.35vw, 1.5rem); }
+}
+@keyframes ticker-loop { to { transform: translateX(var(--ticker-shift, 0px)); } }
+
 /* ---------- Drop ---------- */
 
 .drop {
@@ -1265,6 +1273,17 @@ a { color: inherit; }
 .tour .sets p { margin-top: 0.4rem; }
 .tour #upcoming .sets__kind { color: var(--ink); background: var(--acid); border-color: var(--acid); }
 .tour__empty { color: var(--dim); font-family: var(--mono); font-size: 0.9rem; }
+.tour__archive { margin-top: 0.75rem; }
+.tour__archive summary {
+  width: fit-content;
+  padding: 0.75rem 0.5rem;
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.tour__archive:not([open]) summary span:last-child,
+.tour__archive[open] summary span:first-child { display: none; }
 
 @media (min-width: 861px) {
   .story h2, .dance h2, .spot h2, .tour h2, .evidence h2, .evidence + .join h2 {
@@ -1277,7 +1296,7 @@ a { color: inherit; }
   .spot__fine { margin-top: 1.75rem; }
   .tour__been { margin-top: clamp(2rem, 4vw, 3.5rem); }
   .tour__been h3 { font-size: clamp(1.3rem, 2.7vw, 2.15rem); }
-  .tour #been li { padding-block: 1rem; }
+  .tour :is(#been, #been-earlier) li { padding-block: 1rem; }
 }
 
 /* ---------- Gallery ---------- */
@@ -2219,12 +2238,16 @@ body:has(.modal[open]) { overflow: hidden; }
 .teaser__blurb p { color: var(--dim); max-width: 36rem; }
 .teaser__blurb p + p { margin-top: 1rem; }
 .teaser .teaser__extras {
+  --extras-accent: var(--pink);
   margin-top: 1.2rem;
-  border: 2px dashed var(--pink);
+  border: 2px dashed var(--extras-accent);
   padding: 1rem 1.25rem;
   max-width: 36rem;
 }
-.teaser__extras span:first-child { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink); margin-bottom: 0.4rem; }
+.teaser .teaser__extras--vip { --extras-accent: var(--acid); border-style: dotted; }
+.teaser__extras span:first-child { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--extras-accent); margin-bottom: 0.4rem; }
+.teaser__access { color: var(--dim); font-size: 0.9rem; }
+.teaser__access a { color: var(--acid); text-underline-offset: 0.25em; }
 
 /* the zine's chapters, laid out like the tracklist on the back of a record */
 .tracklist { background: var(--ink-2); border: 2px solid var(--line); border-top: 6px solid var(--cyan); padding: 1.5rem; }

@@ -45,6 +45,8 @@
     list.append(li);
   });
   $("drop-extras").textContent = cur.extras;
+  $("drop-vip-extras").textContent = cur.vipExtras || "";
+  $("drop-vip").hidden = !cur.vipExtras;
 
   // ---- when it ships, and the countdown to it
   const when = $("drop-when");

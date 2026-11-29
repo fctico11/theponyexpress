@@ -2,7 +2,7 @@
 // Edit this file; you don't need to touch marty.html.
 
 window.MARTY = {
-  // Every rave Marty has been to or is going to, in any order.
+  // Dated stops, in any order.
   // The page sorts them itself: dates in the future show under
   // "Where he'll be next", dates in the past under "Where he's been".
   //
@@ -35,6 +35,21 @@ window.MARTY = {
       place: "Pocono Raceway, Long Pond, PA",
       note: "",
     },
+  ],
+
+  // Past sightings recorded by year, newest first within each year.
+  archive: [
+    { year: 2025, event: "Experts Only Festival", place: "New York, NY" },
+    { year: 2025, event: "Elements Music & Arts Festival", place: "Long Pond, PA" },
+    { year: 2025, event: "Anyma at Sphere", place: "Las Vegas, NV" },
+    { year: 2025, event: "Ocaso Festival", place: "Costa Rica" },
+    {
+      year: 2024,
+      event: "Miami Music Week",
+      note: "Afterlife, KNTXT (Charlotte de Witte’s label), and Experts Only",
+    },
+    { year: 2023, event: "Electric Zoo", place: "New York, NY" },
+    { year: 2022, event: "Electric Zoo", place: "New York, NY", note: "Marty’s first show" },
   ],
 
   // Real photos and videos of Marty. Put the files in media/marty/

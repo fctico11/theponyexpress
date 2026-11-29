@@ -12,6 +12,7 @@
 //   zine:     optional tagline, intro and closer for the zine preview
 //   chapters: optional chapter titles or { title, description } entries
 //   extras:   one line about the stickers, trinkets and art, without spoilers
+//   vipExtras: optional description of what VIP adds to GA
 //
 // past: drops that have gone out, newest first. Each one:
 //   { no, title, shipped: "YYYY-MM-DD", blurb, image: "media/drops/001.jpg" (optional) }
@@ -25,12 +26,13 @@ window.DROPS = {
     ships: "",
     kicker: "Follow the bassline.",
     blurb: [
-      "Our first issue is dedicated to acid techno and the kind of hypnotic beat that keeps you on the dancefloor all night long.",
+      "Our first issue dives headfirst into acid techno and the kind of hypnotic beat that keeps you on the dancefloor all night long.",
     ],
     extras: "An 8-page zine, an art print, stickers, and a few Founders Edition goodies we’re keeping under wraps.",
+    vipExtras: "Everything in GA, plus two hand-strung kandi singles (one to keep, one to trade), a trinket from the Kandi Bag, and a perler.",
     zine: {
       tagline: "8 pages of underground goodness.",
-      intro: "This month, we’re turning up the resonance and diving headfirst into acid techno, from the accidental birth of an iconic sound to the underground parties that refused to die.",
+      intro: "A sound born by accident and a scene built in the shadows.",
     },
     chapters: [
       { title: "The Sound", description: "Acid techno, the TB-303, and the art of the squelch." },

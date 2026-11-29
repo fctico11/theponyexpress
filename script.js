@@ -64,6 +64,34 @@ if (input) input.addEventListener("input", () => {
   if (msg.classList.contains("is-error")) say("");
 });
 
+// Repeat the desktop ticker far enough to cover the viewport throughout the loop.
+(function ticker() {
+  const track = document.querySelector(".ticker__track");
+  if (!track) return;
+
+  const banner = track.parentElement;
+  const group = track.firstElementChild;
+  const desktop = window.matchMedia("(min-width: 861px)");
+  banner.classList.add("ticker--compact");
+
+  function fit() {
+    if (!desktop.matches) return;
+    const width = group.getBoundingClientRect().width;
+    if (!width) return;
+
+    const copies = Math.ceil(banner.clientWidth / width) + 1;
+    while (track.childElementCount < copies) track.append(group.cloneNode(true));
+    while (track.childElementCount > copies) track.lastElementChild.remove();
+    track.style.setProperty("--ticker-shift", `${-width}px`);
+    track.style.setProperty("--ticker-duration", `${width / 50}s`);
+  }
+
+  fit();
+  const observer = new ResizeObserver(fit);
+  observer.observe(banner);
+  observer.observe(group);
+})();
+
 // ---------------------------------------------------------------------------
 // Phone and tablet menu: a button that opens the header's links in a panel.
 // Without JavaScript the links are still in the footer of every page.

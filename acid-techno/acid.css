@@ -67,6 +67,9 @@
   gap: 0.65rem 1.2rem;
   margin-top: 1.45rem;
 }
+.lab-shortcut { color: var(--lab-muted); font: 500 0.7rem/1.4 var(--mono); }
+.lab-shortcut kbd { padding: 0.18em 0.4em; border: 1px solid var(--lab-line); border-radius: 0.25rem; color: var(--acid); }
+@media (hover: none) and (pointer: coarse) { .lab-shortcut { display: none; } }
 .lab-btn, .lab-link {
   min-height: 2.75rem;
   display: inline-flex;
@@ -112,6 +115,11 @@
   text-transform: uppercase;
   color: var(--lab-muted);
 }
+.lab-scope__legend { display: flex; gap: 0.4rem 0.85rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.lab-scope__legend li { display: flex; gap: 0.35rem; align-items: center; }
+.lab-scope__legend li::before { content: ""; width: 0.9rem; border-top: 2px solid currentColor; }
+.lab-scope__bass { color: var(--acid); }
+.lab-scope__drums { color: #ff84bb; }
 #scope-status { color: var(--acid); }
 .lab-scope canvas {
   display: block;
@@ -227,7 +235,6 @@
   stroke-linejoin: round;
 }
 .lab-wave__guide { stroke: #6b795f; stroke-width: 1; stroke-dasharray: 2 5; }
-.lab-wave__accent { stroke: #ff84bb; stroke-width: 1.5; stroke-dasharray: 3 3; }
 .lab-waveforms { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
 .lab-controls {
   display: grid;
@@ -275,6 +282,7 @@
 .lab-step.is-playing { background: var(--acid); color: var(--lab-bg); }
 .lab-step.is-playing span { color: var(--lab-bg); }
 .lab-step:disabled { opacity: 0.45; cursor: default; }
+#steps .lab-step:enabled { cursor: ns-resize; touch-action: none; user-select: none; }
 .lab-feedback { margin-top: 0.7rem; }
 .lab-feedback:empty { margin: 0; }
 
@@ -284,6 +292,9 @@
   padding-top: 1.15rem;
 }
 .lab-drums .lab-sequence__head { margin-bottom: 0.4rem; }
+.lab-drum-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem; }
+.lab-drum-controls input { width: 5rem; }
+.lab-drum-controls output { color: var(--acid); font-variant-numeric: tabular-nums; }
 .lab-drum {
   --drum-color: var(--cyan);
   display: grid;
@@ -294,6 +305,8 @@
 }
 .lab-drum--snare { --drum-color: #ff84bb; }
 .lab-drum--clap { --drum-color: #c5a9ff; }
+.lab-drum--closed-hat { --drum-color: #c6ff1f; }
+.lab-drum--open-hat { --drum-color: #ffd36e; }
 .lab-drum__toggle {
   display: flex;
   align-items: center;
