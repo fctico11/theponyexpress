@@ -22,9 +22,9 @@ window.DROPS = {
     title: "Acid Techno",
     edition: "The Founders Edition",
     ships: "",
-    kicker: "Squelch after dark.",
+    kicker: "Follow the bassline.",
     blurb: [
-      "Issue 001 is all about acid techno, from twisting basslines and pounding kicks to the late nights built around them.",
+      "Our first issue is dedicated to acid techno and the kind of bassline that pulls you back onto the floor just when you were about to leave.",
     ],
     extras: "Everyone gets flyer art and stickers. VIP adds two kandi singles (one to keep, one to trade), a trinket and a perler.",
   },

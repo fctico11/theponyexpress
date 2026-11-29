@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080b07">
+  <meta name="description" content="Hear the acid squelch, turn the controls, and build a bassline on a browser-based 303-style synth.">
+  <title>The Acid Lab | The Zebra Express</title>
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=71">
+  <link rel="stylesheet" href="acid.css">
+  <script defer src="acid.js"></script>
+</head>
+<body class="acid-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-header">
+    <span class="lab-brand"><img src="../images/marty.webp?v=5" alt="" width="44" height="44"> The Zebra Express</span>
+    <span>Issue 001 · Acid Techno</span>
+  </header>
+  <main id="main">
+    <section class="lab-hero" aria-labelledby="lab-title">
+      <div class="lab-hero__copy">
+        <p class="lab-kicker">An interactive TB-303 lesson</p>
+        <h1 id="lab-title">Hear the <em>squelch.</em></h1>
+        <p>That rubbery, vowel-like bend is the sound of acid. Play the loop and listen for the bright bite at the start of each note and the way some notes glide into the next.</p>
+        <div class="lab-actions">
+          <button class="lab-btn lab-btn--primary lab-play" type="button">▶ Play the acid loop</button>
+          <a class="lab-link" href="#instrument">Explore the synth ↓</a>
+        </div>
+      </div>
+      <div class="lab-scope">
+        <p class="lab-scope__label"><span>Bass signal</span><span id="scope-status">Stopped</span></p>
+        <canvas id="acid-scope" width="720" height="300" aria-hidden="true"></canvas>
+        <details class="lab-detail"><summary>What am I looking at?</summary><p>This is a picture of the bass as it plays. A flat line means silence. The shape wobbles as the note changes. The drums are separate, so you can see what the bass is doing even with the beat on.</p></details>
+      </div>
+    </section>
+
+    <section class="lab-instrument" id="instrument" aria-labelledby="instrument-title">
+      <div class="lab-heading">
+        <p class="lab-kicker">The instrument</p>
+        <h2 id="instrument-title" tabindex="-1">Build the sound</h2>
+        <p>A browser synth inspired by the TB-303. Follow the signal from the oscillator to the filter, then program the notes below.</p>
+      </div>
+      <div class="lab-rack">
+        <div class="lab-transport">
+          <button class="lab-btn lab-btn--primary lab-play" type="button">▶ Play</button>
+          <label>Tempo <input id="tempo" type="number" min="70" max="180" value="138" step="1" inputmode="numeric"> BPM</label>
+          <label><input id="bass-on" type="checkbox" checked> Bass on</label>
+          <label class="lab-volume" for="volume">Volume <input id="volume" type="range" min="0" max="100" value="44"></label>
+          <button class="lab-btn lab-reset" type="button" id="reset">Reset demo</button>
+        </div>
+        <details class="lab-detail"><summary>Play, tempo, volume, and reset</summary><dl>
+          <dt>Play / Stop</dt><dd>Start the pattern from step 1 or stop the sound. While it plays, the lit step shows where you are in the loop.</dd>
+          <dt>Tempo</dt><dd>BPM means beats per minute. The higher the number, the faster everything plays. At 120 BPM, you hear two beats a second.</dd>
+          <dt>Bass on</dt><dd>Mute the bass to work on your drums by themselves. Your notes stay in the pattern.</dd>
+          <dt>Volume</dt><dd>Turn the whole lab up or down. It does not change what you have programmed.</dd>
+          <dt>Reset demo</dt><dd>Bring back the original acid example in the editor. Your saved sections stay in the track.</dd>
+        </dl></details>
+
+        <div class="lab-circuit">
+          <fieldset class="lab-module lab-module--osc">
+            <legend>Oscillator</legend>
+            <svg class="lab-wave" viewBox="0 0 140 36" fill="none" aria-hidden="true" focusable="false">
+              <path class="lab-wave__guide" d="M0 18h140"/>
+              <path id="wave-path" d="M1 28 27 8v20L54 8v20L81 8v20l27-20v20l27-20v20"/>
+            </svg>
+            <div class="lab-waveforms">
+              <label><input type="radio" name="waveform" value="sawtooth" checked> Saw</label>
+              <label><input type="radio" name="waveform" value="square"> Square</label>
+            </div>
+            <details class="lab-detail"><summary>Saw vs. square</summary><p>The oscillator makes the raw note. Saw is buzzy and bright. Square has a hollower sound. Switch between them while the same notes play and listen for the difference.</p></details>
+          </fieldset>
+          <fieldset class="lab-module lab-module--filter">
+            <legend>Low-pass filter</legend>
+            <svg class="lab-wave" viewBox="0 0 140 36" fill="none" aria-hidden="true" focusable="false">
+              <path class="lab-wave__guide" d="M0 18h140"/>
+              <path id="filter-curve"/>
+            </svg>
+            <div class="lab-controls">
+              <div><label for="cutoff">Cutoff</label><output for="cutoff" aria-hidden="true"></output><input id="cutoff" type="range" min="0" max="100" value="36"></div>
+              <div><label for="resonance">Resonance</label><output for="resonance" aria-hidden="true"></output><input id="resonance" type="range" min="0" max="100" value="82"></div>
+            </div>
+            <details class="lab-detail"><summary>What does cutoff do?</summary><p>Think of it as a brightness control. Turn it down to muffle the highs. Turn it up to let more of the buzz through.</p></details>
+            <details class="lab-detail"><summary>What does resonance do?</summary><p>Resonance makes the frequencies right around the cutoff stand out. Turn it up and move cutoff slowly to hear that sharp, almost talking squelch.</p></details>
+          </fieldset>
+          <fieldset class="lab-module lab-module--shape">
+            <legend>Envelope &amp; accent</legend>
+            <svg class="lab-wave" viewBox="0 0 140 36" fill="none" aria-hidden="true" focusable="false">
+              <path class="lab-wave__guide" d="M0 28h140"/>
+              <path id="accent-curve" class="lab-wave__accent"/>
+              <path id="envelope-curve"/>
+            </svg>
+            <div class="lab-controls">
+              <div><label for="envelope">Envelope</label><output for="envelope" aria-hidden="true"></output><input id="envelope" type="range" min="0" max="100" value="72"></div>
+              <div><label for="decay">Decay</label><output for="decay" aria-hidden="true"></output><input id="decay" type="range" min="0" max="100" value="38"></div>
+              <div><label for="accent">Accent</label><output for="accent" aria-hidden="true"></output><input id="accent" type="range" min="0" max="100" value="67"></div>
+            </div>
+            <details class="lab-detail"><summary>What is an envelope?</summary><p>It is a shape that changes over time. Here it opens the filter when a new note hits. Turn Envelope up for a bigger jump in brightness at the start of each note.</p></details>
+            <details class="lab-detail"><summary>What does decay change?</summary><p>Decay is how long the bright part takes to fall back down. Short decay gives you a quick “tik.” Longer decay lets the sound ring brighter for longer.</p></details>
+            <details class="lab-detail"><summary>How does accent work?</summary><p>Accent makes marked notes hit louder and brighter. Mark a step with A first, then turn this control up to hear that note jump out of the pattern.</p></details>
+          </fieldset>
+        </div>
+
+        <div class="lab-sequence">
+          <div class="lab-sequence__head">
+            <h3>Bassline</h3>
+            <label>Loop length <select id="length"><option value="4">4 steps</option><option value="8">8 steps</option><option value="16" selected>16 steps</option></select></label>
+          </div>
+          <p class="lab-hint" id="step-help">Choose a step to edit its note, accent, or slide.</p>
+          <div class="lab-steps" id="steps" role="group" aria-label="Sixteenth-note steps" aria-describedby="step-help"></div>
+          <fieldset class="lab-step-edit">
+            <legend id="edit-title">Step 1</legend>
+            <label><input type="checkbox" id="step-on"> Play note</label>
+            <label>Pitch <select id="step-pitch"></select></label>
+            <label><input type="checkbox" id="step-accent"> Accent</label>
+            <label><input type="checkbox" id="step-slide"> Slide to next</label>
+          </fieldset>
+          <details class="lab-detail"><summary>Steps, notes, rests, and slides</summary><dl>
+            <dt>Step and loop length</dt><dd>Each step is one of four equal pieces of a beat. Four steps make one beat. Sixteen steps make four beats, or one bar here. Loop length is where the pattern starts over.</dd>
+            <dt>Play note</dt><dd>Turn it off to create a rest, a pocket of silence where a note could have played.</dd>
+            <dt>Pitch</dt><dd>How high or low the note sounds. C3 is an octave above C2, so it sounds like the same note in a higher register.</dd>
+            <dt>Accent (A)</dt><dd>Put extra emphasis on this note, like leaning on a word when speaking.</dd>
+            <dt>Slide (↗)</dt><dd>Glide from this note into the next. Both neighboring steps need to play a note for you to hear it.</dd>
+          </dl></details>
+        </div>
+        <section class="lab-drums" aria-labelledby="drums-title">
+          <div class="lab-sequence__head"><h3 id="drums-title">Drum machine</h3><button class="lab-btn" type="button" id="starter-beat">Load a starter beat</button></div>
+          <p class="lab-hint" id="drum-help">Tap a step to place or remove a hit. Hits in the same column play together.</p>
+          <div id="drum-lanes" aria-describedby="drum-help"></div>
+          <details class="lab-detail"><summary>Kick, snare, clap, and layering</summary><dl>
+            <dt>Kick</dt><dd>The low thump that anchors the beat. Try steps 1, 5, 9, and 13, one kick at the start of each beat.</dd>
+            <dt>Snare</dt><dd>A short, sharp crack. Try steps 5 and 13, the second and fourth beats, for a backbeat.</dd>
+            <dt>Clap</dt><dd>A snappy burst that sounds like hands clapping together. Put it on the snare steps for a thicker hit, or move it to a gap for a little surprise.</dd>
+            <dt>Layer</dt><dd>Any drum step can play with the bass or another drum. Use the on checkbox to hear the pattern with or without that drum. Muting keeps its steps ready to bring back.</dd>
+            <dt>Starter beat</dt><dd>Fills the drum lanes with a ready-made groove. It leaves your bassline alone.</dd>
+          </dl></details>
+        </section>
+        <p class="lab-feedback" id="audio-feedback" role="status"></p>
+        <noscript><p class="lab-feedback">Enable JavaScript to play the synth and edit the pattern.</p></noscript>
+      </div>
+    </section>
+
+    <section class="lab-arranger" id="arrangement" aria-labelledby="arrange-title">
+      <div class="lab-heading">
+        <p class="lab-kicker">Build a mini track</p>
+        <h2 id="arrange-title">The Set List</h2>
+        <p>Save a loop as a section. Try an intro with just the kick, a main section with bass and claps, then an outro with the filter turned down.</p>
+      </div>
+      <div class="lab-rack">
+        <form class="lab-arrange-controls" id="save-section">
+          <label for="section-name">Section name<input id="section-name" maxlength="32" placeholder="e.g. Intro"></label>
+          <button class="lab-btn" type="submit">Save as new section</button>
+          <button class="lab-btn lab-btn--primary" type="button" id="play-track" disabled>▶ Play track</button>
+        </form>
+        <ol class="lab-setlist" id="sections" aria-label="Track sections"></ol>
+        <p class="lab-empty" id="empty-track">Your saved sections will appear here in playing order.</p>
+        <p class="lab-feedback" id="track-feedback" role="status"></p>
+        <details class="lab-detail"><summary>Saving, repeats, and playing the track</summary><dl>
+          <dt>Save as new section</dt><dd>Take a snapshot of the current notes, drums, synth settings, and loop length. Sections are saved in this browser.</dd>
+          <dt>Load and update</dt><dd>Load a section into the editor to hear or change it. Use Update beside that section to replace it with what is currently in the editor. Save as new section makes a separate version.</dd>
+          <dt>Order and repeats</dt><dd>Use the arrows to move a section earlier or later. Repeats is how many times its loop plays before the next section starts.</dd>
+          <dt>Play track</dt><dd>Hear the saved sections in order at the current tempo. The track stops after the last section.</dd>
+        </dl></details>
+      </div>
+    </section>
+
+    <section class="lab-lessons" aria-labelledby="lesson-title">
+      <div class="lab-heading">
+        <p class="lab-kicker">Listening exercises</p>
+        <h2 id="lesson-title">One loop, four ways</h2>
+      </div>
+      <div class="lab-lesson-grid">
+        <article class="lab-lesson">
+          <h3>Sound design</h3>
+          <p>Start with a plain filter. Bring resonance up, then sweep the cutoff. Keep the notes fixed and listen to the tone change.</p>
+          <button class="lab-btn" type="button" data-preset="filter">Try the plain filter</button>
+        </article>
+        <article class="lab-lesson">
+          <h3>Repetition</h3>
+          <p>Listen to four steps on repeat. Leave the phrase alone and move the cutoff slowly. That change in tone can carry the whole loop.</p>
+          <button class="lab-btn" type="button" data-preset="repeat">Try four steps</button>
+        </article>
+        <article class="lab-lesson">
+          <h3>Rhythm</h3>
+          <p>Hear the bass against a steady kick. Turn an active step into a rest, then accent a note between kicks. Listen for where the groove leans.</p>
+          <button class="lab-btn" type="button" data-preset="rhythm">Try notes against a kick</button>
+        </article>
+        <article class="lab-lesson">
+          <h3>Basslines</h3>
+          <p>Start with one low note, then change a step an octave up. Turn on Slide on the step before it and compare the glide with a clean jump.</p>
+          <button class="lab-btn" type="button" data-preset="bassline">Try a one-note bassline</button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="lab-footer">Instrument reference <a href="https://cdn.roland.com/assets/media/pdf/TB-303_OM.pdf">Roland TB-303 owner’s manual</a></footer>
+</body>
+</html>

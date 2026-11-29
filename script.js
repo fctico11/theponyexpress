@@ -244,29 +244,54 @@ function trip(canvas, sections) {
       return color;
     }
 
-    // A step sequencer viewed through a slow-moving playhead.
-    vec3 acidSequencer() {
+    // Acid terminal: descending pixel glyphs with occasional horizontal signal tears.
+    vec3 acidTerminal() {
       vec2 uv = gl_FragCoord.xy / u_res;
-      float columns = u_res.x / u_res.y > 1.0 ? 24.0 : 12.0;
-      vec2 pattern = vec2(uv.x * columns, uv.y * 8.0);
-      vec2 stepNumber = floor(pattern);
-      vec2 cell = fract(pattern);
-      float grid = max(1.0 - smoothstep(0.0, 0.035, cell.x),
-                       1.0 - smoothstep(0.0, 0.024, cell.y));
-      float playhead = fract((u_time - 40.0) / 18.0 + 0.15);
-      float scan = exp(-22.0 * abs(fract(uv.x - playhead + 0.5) - 0.5));
-      float note = hash(stepNumber + 7.0);
-      float pad = step(0.72, note)
-                * smoothstep(0.12, 0.19, cell.x) * (1.0 - smoothstep(0.81, 0.88, cell.x))
-                * smoothstep(0.29, 0.36, cell.y) * (1.0 - smoothstep(0.64, 0.71, cell.y));
-      vec3 green = vec3(0.66, 0.95, 0.15);
-      vec3 amber = vec3(0.98, 0.49, 0.10);
-      vec3 color = vec3(0.024, 0.038, 0.016) + green * (0.045 * grid + 0.105 * scan);
-      return color + mix(green, amber, step(0.93, note)) * pad * (0.25 + 0.25 * scan);
+      float seconds = u_time - 40.0;
+      float columns = clamp(floor(34.0 * u_res.x / u_res.y), 16.0, 78.0);
+      float burst = fract(seconds / 7.0 + 0.12);
+      float tear = smoothstep(0.08, 0.12, burst) * (1.0 - smoothstep(0.18, 0.25, burst));
+      float band = floor(uv.y * 27.0);
+      float bandNoise = hash(vec2(band, floor(seconds / 7.0 + 0.12)));
+      float shiftedBand = step(0.77, bandNoise);
+      float shift = (bandNoise - 0.5) * tear * shiftedBand * 3.2;
+      vec2 grid = vec2(uv.x * columns + shift, (1.0 - uv.y) * 42.0);
+      vec2 character = floor(grid);
+      vec2 local = fract(grid);
+      float lane = hash(vec2(character.x, 11.0));
+      float fall = seconds * (2.0 + 3.2 * lane) + 46.0 * lane;
+      float age = mod(fall - character.y, 46.0);
+      float trail = 1.0 - smoothstep(1.1, 10.0 + 17.0 * lane, age);
+      float hot = 1.0 - smoothstep(0.1, 2.4, age);
+      vec2 bitmap = (local - vec2(0.19, 0.14)) * vec2(4.85, 6.95);
+      vec2 pixel = floor(bitmap);
+      float inside = step(0.0, pixel.x) * step(pixel.x, 2.0)
+                   * step(0.0, pixel.y) * step(pixel.y, 4.0);
+      float glyph = step(0.47, hash(character + pixel * vec2(13.7, 19.3))) * inside;
+      float detail = hash(character + vec2(37.0, 19.0));
+      float isNote = step(0.91, detail);
+      vec2 notePixel = (floor(local * vec2(12.0, 14.0)) + 0.5) / vec2(12.0, 14.0);
+      float noteHead = 1.0 - smoothstep(0.91, 1.0, length((notePixel - vec2(0.39, 0.70)) / vec2(0.24, 0.13)));
+      float noteStem = step(0.48, notePixel.x) * step(notePixel.x, 0.62)
+                     * step(0.17, notePixel.y) * step(notePixel.y, 0.72);
+      float noteFlag = step(0.58, notePixel.x) * step(notePixel.x, 0.85)
+                     * (1.0 - step(0.075, abs(notePixel.y - (0.19 + (notePixel.x - 0.58) * 0.64))));
+      glyph = mix(glyph, max(noteHead, max(noteStem, noteFlag)), isNote);
+      float scan = 0.88 + 0.12 * sin(gl_FragCoord.y * 2.65);
+      vec3 cyan = vec3(0.06, 0.94, 1.0);
+      vec3 pink = vec3(1.0, 0.12, 0.63);
+      vec3 phosphor = mix(vec3(0.13, 0.91, 0.31), vec3(0.76, 1.0, 0.46), hot);
+      phosphor = mix(phosphor, mix(cyan, pink, step(0.958, detail)), isNote);
+      vec3 color = vec3(0.012, 0.032, 0.022);
+      color += phosphor * scan * trail * (0.055 + glyph * (0.53 + 0.27 * hot + 0.14 * isNote));
+      color += phosphor * isNote * glyph * (1.0 - smoothstep(8.0, 24.0, age)) * 0.36;
+      float streak = 1.0 - smoothstep(0.0, 0.09, abs(fract(uv.y * 27.0) - 0.46));
+      float segments = smoothstep(0.41, 0.66, fract(uv.x * 3.0 + bandNoise));
+      return color + mix(cyan, pink, step(0.87, bandNoise)) * tear * shiftedBand * streak * segments * 0.42;
     }
 
     void main() {
-      if (u_mode > 6.5) { gl_FragColor = vec4(acidSequencer(), 1.0); return; }
+      if (u_mode > 6.5) { gl_FragColor = vec4(acidTerminal(), 1.0); return; }
       if (u_mode > 5.5) { gl_FragColor = vec4(frequency(), 1.0); return; }
       if (u_mode > 3.5 && u_mode < 4.5) { gl_FragColor = vec4(pyro(), 1.0); return; }
       vec2 p = 1.35 * (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
