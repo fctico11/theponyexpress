@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=63">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -86,8 +86,12 @@
     <!-- TICKER -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>No algorithm</span><span>Just an envelope</span><span>Peace · Love · Unity · Postage</span><span>Afters, in your mailbox</span><span>Hand-carried by zebra</span>
-        <span>No algorithm</span><span>Just an envelope</span><span>Peace · Love · Unity · Postage</span><span>Afters, in your mailbox</span><span>Hand-carried by zebra</span>
+        <div class="ticker__group">
+          <span>Peace · Love · Unity · Postage</span><span>Afters, in your mailbox</span><span>Hand-made</span>
+        </div>
+        <div class="ticker__group">
+          <span>Peace · Love · Unity · Postage</span><span>Afters, in your mailbox</span><span>Hand-made</span>
+        </div>
       </div>
     </div>
 
@@ -97,7 +101,7 @@
           <p class="tag">The part you get to keep</p>
           <h2 id="inside-title">What's inside</h2>
           <p><strong>For those who still feel the kick drum on Monday.</strong></p>
-          <p>Every month we pick one sound, scene, or era of rave and pack an envelope with something to read, something to stick on your wall, and something to keep. Then Marty gallops it to your door.</p>
+          <p>Every month we pick one sound, scene, or era of rave and pack an envelope with something to read, something to stick on your wall, and something to keep. Marty takes it from there.</p>
         </div>
         <figure class="frame">
           <img src="images/hero-envelope.webp" width="1600" height="1067" loading="lazy"
@@ -115,7 +119,7 @@
         <li>
           <span class="sets__time">00:30</span>
           <h4>Flyer print + stickers <span>The Flyer Wall</span></h4>
-          <p>An original flyer for a party that never happened, in the style of the ones that did, plus a sheet of stickers.</p>
+          <p>An original flyer print inspired by each drop’s sound or scene, plus stickers.</p>
         </li>
         <li>
           <span class="sets__time">02:00</span>
@@ -130,7 +134,7 @@
         <li class="inside__vip">
           <span class="sets__time">05:00</span>
           <h4>VIP extra <span>The Kandi Bag</span></h4>
-          <p>A kandi single to trade, a little trinket, and a 2x2 perler.</p>
+          <p>Two kandi singles (one to keep, one to trade), a little trinket, and a perler.</p>
         </li>
       </ol>
       <p class="inside__next"><a class="btn btn--ghost" href="drops.html">Next up: Origins of Rave →</a></p>
@@ -181,9 +185,9 @@
             <p class="ticket__year">or $100 for the year, two months free</p>
             <ul>
               <li><strong>Everything in GA</strong></li>
-              <li>A kandi single, strung by hand</li>
+              <li>Two hand-strung kandi singles (one to keep, one to trade)</li>
               <li>A trinket from the Kandi Bag</li>
-              <li>A 2x2 perler</li>
+              <li>A perler</li>
             </ul>
             <div class="ticket__foot">
               <p class="ticket__mail">Arrives as a padded mailer</p>
@@ -202,10 +206,11 @@
     </section>
 
     <!-- CROWD BAND -->
-    <div class="band">
-      <img src="images/rave-crowd.webp" width="1600" height="1067" loading="lazy"
-           alt="Hands in the air in a dark warehouse, green and magenta lasers cutting through haze.">
-    </div>
+    <figure class="band">
+      <img src="images/ocaso-festival-2025.webp" width="1179" height="1465" loading="lazy"
+           alt="Blue lasers fan out over a neon-lit festival stage and the crowd in front of it.">
+      <figcaption class="band__caption">Ocaso Festival, 2025</figcaption>
+    </figure>
 
     <!-- MARTY -->
     <section class="marty" id="marty">
@@ -281,6 +286,6 @@
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

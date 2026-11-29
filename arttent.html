@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=62">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
       <div class="tent-hero__card">
         <p class="tag">Artist submissions · Open call</p>
         <h1><span>The Art</span> <span>Tent</span></h1>
-        <p class="lede">Artists, this one's yours. Submit your drawings, paintings and digital art for future drops of The Zebra Express. The best pieces go out in the mail to every member, with your name on them.</p>
+        <p class="lede">We’re looking for art from the dancefloor. Selected work goes out in future Zebra Express drops, with your name in print.</p>
         <div class="hero__actions">
           <a class="btn" href="#submit">Submit your art</a>
           <a class="btn btn--ghost" href="#brief">See the brief</a>
@@ -63,16 +63,16 @@
     <!-- THE BRIEF -->
     <section class="brief" id="brief">
       <div class="brief__copy">
-        <p class="tag" id="brief-tag">Now booking · Future drops</p>
+        <p class="tag" id="brief-tag">For future drops</p>
         <h2 id="brief-title">The brief</h2>
         <div class="brief__text" id="brief-text"></div>
       </div>
       <aside class="brief__card">
         <p class="brief__label">What we're hanging</p>
         <ul class="brief__wanted" id="brief-wanted"></ul>
-        <p class="brief__label">Deadline</p>
-        <p class="brief__deadline" id="brief-deadline">Rolling</p>
-        <p class="brief__fine">Open to everyone, members or not. One to five pieces per drop. No AI-generated art.</p>
+        <p class="brief__label">Timing</p>
+        <p class="brief__deadline" id="brief-deadline">No deadline</p>
+        <p class="brief__fine">Open to members and non-members. Up to five pieces per drop.</p>
       </aside>
     </section>
 
@@ -80,23 +80,23 @@
     <section class="spot" id="how">
       <div class="spot__head">
         <p class="tag">How it works</p>
-        <h2>From your wall to every mailbox</h2>
+        <h2>From your wall to the mailbox</h2>
       </div>
       <ol class="spot__steps">
         <li>
           <span>1</span>
           <h3>Make something</h3>
-          <p>Read the brief and make it yours. New work or something you've been sitting on, as long as it comes from the floor.</p>
+          <p>Make something new or pull a piece from your stash. Let the dancefloor inspire it.</p>
         </li>
         <li>
           <span>2</span>
           <h3>Send it in</h3>
-          <p>Upload it below. Tell us your name and where people can find you. Submissions stay in the running for upcoming drops.</p>
+          <p>Send your work with the name you want printed.</p>
         </li>
         <li>
           <span>3</span>
           <h3>Check your inbox</h3>
-          <p>When your piece is picked for a drop, we'll email you before it goes out. Then it lands in every member's mailbox.</p>
+          <p>If we pick your piece, we’ll email you before the drop goes out.</p>
         </li>
       </ol>
       <p class="spot__fine">Featured artists get credit in print, a spot on the wall below and a free copy of the drop.</p>
@@ -107,34 +107,35 @@
       <div class="join__card submit">
         <p class="tag">The drop box</p>
         <h2>Submit your art</h2>
-        <p>Images up to 20 MB each, up to five at a time. JPG, PNG, WEBP or PDF. Scans and photos of physical pieces are welcome.</p>
-
-        <form class="submit__form" id="submit-form" novalidate>
+        <p>Send your own work, made without AI. You keep your rights and we credit you if your work is featured. <a href="#rules">Read the house rules</a>.</p>
+        <form class="submit__form" id="submit-form" method="post" enctype="multipart/form-data" novalidate>
+          <div class="field">
+            <label for="art-files">Your work</label>
+            <p class="field__hint" id="art-file-help">Up to five files, 20 MB each. JPG, PNG, WebP or PDF. Scans and photos of physical work are welcome.</p>
+            <label class="drop-zone" for="art-files">
+              <input id="art-files" name="files" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" aria-describedby="art-file-help" multiple required>
+              <span class="drop-zone__cta">Choose files</span>
+              <span class="drop-zone__list" id="art-file-list" aria-live="polite"></span>
+            </label>
+          </div>
           <div class="submit__row">
             <div class="field">
               <label for="art-name">Your name</label>
               <input id="art-name" name="name" type="text" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="art-handle">Instagram or website <span>(optional)</span></label>
-              <input id="art-handle" name="handle" type="text" placeholder="@yourname">
+              <label for="art-email">Email</label>
+              <input id="art-email" name="email" type="email" autocomplete="email" required>
             </div>
           </div>
           <div class="field">
-            <label for="art-email">Email</label>
-            <input id="art-email" name="email" type="email" autocomplete="email" required>
+            <label for="art-title">Artwork or collection title</label>
+            <input id="art-title" name="title" type="text" aria-describedby="art-title-help" required>
+            <p class="field__hint" id="art-title-help">For several pieces, use a shared title. You can list individual titles in the notes.</p>
           </div>
           <div class="field">
-            <label for="art-title">What's it called?</label>
-            <input id="art-title" name="title" type="text" required>
-          </div>
-          <div class="field">
-            <label for="art-files">Your work</label>
-            <label class="drop-zone" for="art-files">
-              <input id="art-files" name="files" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple required>
-              <span class="drop-zone__cta">Choose files</span>
-              <span class="drop-zone__list" id="art-file-list" aria-live="polite"></span>
-            </label>
+            <label for="art-handle">Instagram or website <span>(optional)</span></label>
+            <input id="art-handle" name="handle" type="text" placeholder="@yourname">
           </div>
           <div class="field">
             <label for="art-note">Anything we should know? <span>(optional)</span></label>
@@ -144,7 +145,7 @@
             <input type="checkbox" name="rights" required>
             <span>I made this myself, and no AI was used anywhere in creating it. The Zebra Express can print it in a drop and show it on this site and Instagram, with credit. I keep the rights to my work.</span>
           </label>
-          <button class="btn" type="submit">Send it in</button>
+          <button class="btn" type="submit" disabled>Send it in</button>
           <p class="signup__msg" id="submit-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -169,7 +170,7 @@
     <!-- THE WALL -->
     <section class="evidence" id="wall-section">
       <div class="section-head">
-        <p class="tag">Hung so far</p>
+        <p class="tag">Featured art</p>
         <h2>The wall</h2>
       </div>
       <div class="gallery" id="wall"></div>
@@ -193,8 +194,8 @@
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
 
-    <script src="art-data.js"></script>
-  <script src="arttent.js"></script>
-  <script src="script.js"></script>
+  <script src="art-data.js?v=4"></script>
+  <script src="arttent.js?v=5"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

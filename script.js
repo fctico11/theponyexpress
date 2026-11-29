@@ -103,10 +103,37 @@ if (input) input.addEventListener("input", () => {
 
 // ---------------------------------------------------------------------------
 // Background: slow zebra stripes drawn with WebGL, warped (home), lasers and fire (Marty), a bead pegboard (shop) or a lit floor (Dancefloor) or a halftone kaleidoscope (Art Tent).
-// Falls back to the CSS gradient on #trip if WebGL isn't available.
+// Falls back to a CSS gradient if WebGL isn't available.
 // ---------------------------------------------------------------------------
-(function trip() {
-  const canvas = document.getElementById("trip");
+(function initBackgrounds() {
+  const backdrop = document.getElementById("trip");
+  if (!backdrop) return;
+  const sections = [...document.querySelectorAll(".window")];
+  const inSection = window.matchMedia("(max-width: 1000px), (pointer: coarse)");
+  let desktopReady = false;
+  let mobileReady = false;
+
+  function mount() {
+    if (inSection.matches && !mobileReady) {
+      mobileReady = true;
+      for (const section of sections) {
+        const canvas = backdrop.cloneNode();
+        canvas.removeAttribute("id");
+        canvas.className = "trip--section";
+        section.prepend(canvas);
+        trip(canvas, [section]);
+      }
+    }
+    if (!inSection.matches && !desktopReady) {
+      desktopReady = true;
+      trip(backdrop, sections);
+    }
+  }
+  inSection.addEventListener("change", mount);
+  mount();
+})();
+
+function trip(canvas, sections) {
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
   if (!gl) return;
 
@@ -247,14 +274,14 @@ if (input) input.addEventListener("input", () => {
         k1 = step(0.5, fract(ring * 0.5));
         k2 = step(0.5, fract(ring * 0.25));
       } else if (u_mode > 2.5) {
-        // Floor: lit tiles running to the horizon, re-rolled on the beat.
+        // Floor: lit tiles running to the horizon.
         float y = 0.16 + (u_mouse.y - 0.5) * 0.08 - p.y;
         float z = 1.0 / max(y, 0.02);
         vec2 g = vec2((p.x + (u_mouse.x - 0.5) * 0.3) * z * 1.5, z * 1.5 + t * 5.0);
         vec2 id = floor(g);
         vec2 q = fract(g);
-        float beat = floor(u_time * 2.3333);
-        float rnd = fract(sin(dot(id, vec2(12.9898, 78.233)) + beat * 1.7) * 43758.5453);
+        float colourStep = floor(u_time * 1.95);
+        float rnd = fract(sin(dot(id, vec2(12.9898, 78.233)) + colourStep * 1.7) * 43758.5453);
         float tile = step(0.07, q.x) * step(0.07, q.y);
         float lit = 0.12 + 0.88 * step(0.5, rnd);
         band = tile * lit * smoothstep(0.0, 0.3, y);
@@ -344,10 +371,16 @@ if (input) input.addEventListener("input", () => {
 
   function resize() {
     // Soft stripes don't need full resolution; keep the GPU cost low.
-    const scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.75;
-    canvas.width = Math.max(1, Math.round(window.innerWidth * scale));
-    canvas.height = Math.max(1, Math.round(window.innerHeight * scale));
+    const { clientWidth, clientHeight } = canvas;
+    if (!clientWidth || !clientHeight) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5, 2048 / clientHeight) * 0.75;
+    const width = Math.max(1, Math.round(clientWidth * scale));
+    const height = Math.max(1, Math.round(clientHeight * scale));
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
     gl.viewport(0, 0, canvas.width, canvas.height);
+    draw(still.matches ? 40 : time);
   }
 
   function draw(seconds) {
@@ -362,32 +395,44 @@ if (input) input.addEventListener("input", () => {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // Only animate while a see-through section is on screen.
-  let visible = new Set();
+  const visible = new Set();
   let raf = 0;
+  let time = 40;
+  let lastFrame = null;
   function loop(ms) {
-    draw(ms / 1000 + 40);
+    if (lastFrame !== null) time += (ms - lastFrame) / 1000;
+    lastFrame = ms;
+    draw(time);
     raf = requestAnimationFrame(loop);
   }
   function update() {
+    const shown = visible.size && canvas.clientWidth && !document.hidden;
+    if (!still.matches && shown) {
+      if (!raf) raf = requestAnimationFrame(loop);
+      return;
+    }
     cancelAnimationFrame(raf);
     raf = 0;
-    if (still.matches) { draw(40); return; }
-    if (visible.size && !document.hidden) raf = requestAnimationFrame(loop);
+    lastFrame = null;
+    if (still.matches && shown) draw(40);
   }
 
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
     update();
   });
-  document.querySelectorAll(".window").forEach((el) => io.observe(el));
+  sections.forEach((el) => io.observe(el));
 
-  window.addEventListener("resize", () => { resize(); if (!raf) draw(40); });
+  new ResizeObserver(() => {
+    resize();
+    update();
+  }).observe(canvas);
+  window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", update);
   still.addEventListener("change", update);
 
   resize();
-  draw(40);
-})();
+}
 
 // ---------------------------------------------------------------------------
 // Privacy policy: a modal opened from the footer's "Privacy" link (or any link to #privacy).

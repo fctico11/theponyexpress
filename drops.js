@@ -19,6 +19,7 @@
 
   // ---- the teaser
   document.querySelectorAll("[data-drop-no]").forEach((n) => { n.textContent = cur.no; });
+  document.querySelectorAll("[data-drop-title]").forEach((element) => { element.textContent = cur.title; });
   $("drop-title").textContent = cur.title;
   $("drop-kicker").textContent = cur.kicker;
   const blurb = $("drop-blurb");
@@ -36,12 +37,12 @@
   const clock = $("drop-clock");
   const ships = cur.ships ? new Date(cur.ships + "T09:00:00") : null;
   if (!ships || isNaN(ships)) {
-    when.textContent = "Ship date coming soon";
+    when.textContent = "Date coming soon";
     clock.hidden = true;
   } else {
     const fmt = { month: "long", day: "numeric", year: "numeric" };
     const join = new Date(ships); join.setDate(join.getDate() - 1);
-    when.textContent = `Ships ${ships.toLocaleDateString("en-US", fmt)} · Join by ${join.toLocaleDateString("en-US", { month: "long", day: "numeric" })}`;
+    when.textContent = `${ships.toLocaleDateString("en-US", fmt)} · Join by ${join.toLocaleDateString("en-US", { month: "long", day: "numeric" })}`;
     const parts = { d: $("clock-d"), h: $("clock-h"), m: $("clock-m"), s: $("clock-s") };
     const tick = () => {
       const left = Math.max(0, ships - Date.now());
@@ -50,7 +51,12 @@
       parts.h.textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0");
       parts.m.textContent = String(Math.floor(s / 60) % 60).padStart(2, "0");
       parts.s.textContent = String(s % 60).padStart(2, "0");
-      if (left <= 0) { when.textContent = `Drop ${cur.no} is on its way`; return; }
+      if (left <= 0) {
+        when.textContent = `Drop ${cur.no} is on its way`;
+        clock.hidden = true;
+        return;
+      }
+      clock.hidden = false;
       setTimeout(tick, 1000 - (Date.now() % 1000));
     };
     tick();
@@ -59,7 +65,8 @@
   // ---- the archive
   const past = $("drop-past");
   if (!data.past.length) {
-    past.append(el("p", "archive__empty", `Nothing in the crate yet. Drop ${cur.no} is the first.`));
+    past.closest(".archive").classList.add("archive--empty");
+    past.append(el("p", "archive__empty", `Drop ${cur.no} is the first.`));
     return;
   }
   const ul = el("ul", "archive__list");

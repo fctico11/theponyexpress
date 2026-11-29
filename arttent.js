@@ -3,6 +3,7 @@
 (function arttent() {
   const art = window.ART;
   if (!art) return;
+  const uploadUrl = art.uploadUrl;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -13,7 +14,7 @@
 
   // ---- the brief: future drops in general, or one drop once its theme is set
   if (art.next) {
-    $("brief-tag").textContent = `Now booking · Drop ${art.next.no}`;
+    $("brief-tag").textContent = `Drop ${art.next.no} · Artist brief`;
     $("brief-title").textContent = art.next.title;
   }
   const brief = $("brief-text");
@@ -24,7 +25,7 @@
   const deadline = art.deadline ? new Date(art.deadline + "T23:59:00") : null;
   $("brief-deadline").textContent = deadline && !isNaN(deadline)
     ? deadline.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })
-    : "Rolling. Submit any time.";
+    : "No deadline";
 
   // ---- the wall of featured work
   const wall = $("wall");
@@ -43,15 +44,12 @@
       wall.append(fig);
     });
   } else {
-    for (let i = 0; i < 3; i++) {
-      const fig = el("figure", "gallery__item");
-      fig.append(el("div", "gallery__blank", "Your art here"));
-      wall.append(fig);
-    }
+    wall.append(el("p", "wall__empty", "Your art could be here."));
   }
 
   // ---- the submission form
   const form = $("submit-form");
+  const button = form.querySelector("button[type=submit]");
   const msg = $("submit-msg");
   const files = $("art-files");
   const fileList = $("art-file-list");
@@ -69,31 +67,27 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (button.disabled || !form.reportValidity()) return;
 
     const picked = [...files.files];
     if (picked.length > MAX_FILES) return say(`Up to ${MAX_FILES} files per submission, please.`, true);
     if (picked.some((f) => f.size > MAX_MB * 1024 * 1024)) return say(`Each file needs to be under ${MAX_MB} MB.`, true);
 
-    // TODO: send to UploadThing. Set uploadUrl in art-data.js once the upload route exists.
-    if (!art.uploadUrl) {
-      say("Uploads open soon. Follow @thezebraexpress to hear the moment they do.");
-      return;
-    }
-
-    const button = form.querySelector("button[type=submit]");
     button.disabled = true;
     say("Sending…");
     try {
-      const res = await fetch(art.uploadUrl, { method: "POST", body: new FormData(form) });
+      if (!uploadUrl) throw new Error("Missing upload URL");
+      const res = await fetch(uploadUrl, { method: "POST", body: new FormData(form) });
       if (!res.ok) throw new Error(res.statusText);
       form.reset();
       fileList.textContent = "";
       say("Got it. When your piece is picked for a drop, we'll email you before it goes out.");
     } catch (err) {
-      say("That didn't go through. Give it another try in a minute.", true);
+      say("That didn't go through. Please try again later.", true);
     } finally {
       button.disabled = false;
     }
   });
+
+  button.disabled = false;
 })();

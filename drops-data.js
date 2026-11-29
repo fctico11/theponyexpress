@@ -33,7 +33,7 @@ window.DROPS = {
       "Smiley faces and PLUR",
       "You are here",
     ],
-    extras: "Art, stickers and trinkets in old-school neon, made for the era. That's all we're saying.",
+    extras: "Everyone gets flyer art and stickers in old-school neon. VIP adds kandi and a few surprises.",
   },
 
   past: [],
