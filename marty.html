@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=62">
+  <link rel="stylesheet" href="styles.css?v=74">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,11 @@
       <a href="shop.html">Shop</a>
       <a href="dancefloor.html">Dancefloor</a>
       <a href="arttent.html">Submit art</a>
+      <div class="nav-socials">
+        <a class="nav-social" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#instagram"></use></svg><span class="nav-social__label">Instagram</span></a>
+        <a class="nav-social" href="https://www.tiktok.com/@thezebraexpress" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#tiktok"></use></svg><span class="nav-social__label">TikTok</span></a>
+        <a class="nav-social" href="mailto:thezebraxpress@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#email"></use></svg><span class="nav-social__label">Email</span></a>
+      </div>
       <a class="btn btn--small" href="#join">Join the waitlist</a>
     </nav>
   </header>
@@ -195,10 +200,11 @@
           <h2>Get his mail</h2>
           <p>Express mail used to run on ponies. Marty figured stripes were faster, and by the time anyone argued he'd already done the whole route twice.</p>
           <p>Leave your email and we'll let you know when subscriptions open for <strong>Acid Techno</strong>.</p>
-          <form class="signup" id="signup" novalidate>
+          <form class="signup" id="signup" action="/api/waitlist" method="post" novalidate>
+            <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
             <label for="email">Email address</label>
             <div class="signup__row">
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
+              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
               <button class="btn" type="submit">Join the waitlist</button>
             </div>
             <p class="signup__msg" id="signup-msg" role="status" aria-live="polite"></p>
@@ -234,7 +240,11 @@
       <a href="faq.html">FAQ</a>
       <a href="#privacy" data-modal="privacy">Privacy</a>
       <a href="#join">Join</a>
-      <a class="footer__ig" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank">Instagram @thezebraexpress</a>
+    </nav>
+    <nav class="footer__contact" aria-label="Social and contact">
+      <a href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#instagram"></use></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@thezebraexpress" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#tiktok"></use></svg>TikTok</a>
+      <a href="mailto:thezebraxpress@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#email"></use></svg>thezebraxpress@gmail.com</a>
     </nav>
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
@@ -248,6 +258,6 @@
   <script type="module" src="marty-dance.js"></script>
   <script src="marty-data.js?v=2"></script>
   <script src="marty.js?v=4"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

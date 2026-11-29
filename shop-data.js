@@ -2,9 +2,9 @@
 //
 //   name:   product name
 //   blurb:  one or two short sentences
-//   price:  number, in dollars
+//   price:  optional number, in dollars, once pricing is set
 //   buyUrl: where the Buy button goes, e.g. a Stripe Payment Link.
-//           Leave it "" for a preview without a price or Buy button.
+//           Leave it "" to keep the Buy button hidden.
 //   image:  optional path to a real photo, e.g. "media/shop/single.jpg".
 //           Without one, the page draws the bracelet from the fields below.
 //   beads:  bead colours, repeated around the bracelet
@@ -18,7 +18,7 @@
 //            "." is an empty peg. Rows should all be the same length.
 //   colours: which colour each character stands for
 //
-// Everything below is a PLACEHOLDER: names, blurbs, prices and designs.
+// Everything below is a PLACEHOLDER: names, blurbs and designs.
 
 window.SHOP = {
   currency: "USD",
@@ -26,14 +26,12 @@ window.SHOP = {
     {
       name: "The Single",
       blurb: "One strand in house colours.",
-      price: 4,
       buyUrl: "",
       beads: ["#c6ff1f", "#ff2a93", "#050506", "#f4f2ec"],
     },
     {
       name: "PLUR Single",
       blurb: "PLUR letter beads on a zebra-striped single.",
-      price: 5,
       buyUrl: "",
       beads: ["#050506", "#f4f2ec"],
       word: "PLUR",
@@ -41,7 +39,6 @@ window.SHOP = {
     {
       name: "Marty Single",
       blurb: "His name, his stripes, a little pink for the cap.",
-      price: 5,
       buyUrl: "",
       beads: ["#f4f2ec", "#050506", "#ff2a93"],
       word: "MARTY",
@@ -49,7 +46,6 @@ window.SHOP = {
     {
       name: "Stripe Stack",
       blurb: "Five singles. Keep two, trade three.",
-      price: 15,
       buyUrl: "",
       beads: ["#19e6ff", "#7a3bff", "#ff2a93", "#c6ff1f"],
       rows: 2,
@@ -57,7 +53,6 @@ window.SHOP = {
     {
       name: "The Cuff",
       blurb: "Three rows, wide and loud.",
-      price: 28,
       buyUrl: "",
       beads: ["#ff2a93", "#c6ff1f", "#7a3bff", "#050506", "#19e6ff"],
       rows: 3,
@@ -65,7 +60,6 @@ window.SHOP = {
     {
       name: "Mystery Handful",
       blurb: "Three singles, picked by Marty. No peeking.",
-      price: 10,
       buyUrl: "",
       beads: ["#7a3bff", "#19e6ff", "#f4f2ec", "#ff2a93", "#c6ff1f", "#050506"],
     },
@@ -75,7 +69,6 @@ window.SHOP = {
     {
       name: "Marty Perler",
       blurb: "The carrier himself, in fused beads.",
-      price: 8,
       buyUrl: "",
       colours: { k: "#050506", w: "#f4f2ec", p: "#ff2a93" },
       pixels: [
@@ -96,7 +89,6 @@ window.SHOP = {
     {
       name: "Acid Smiley",
       blurb: "The oldest face in the building, in house green.",
-      price: 6,
       buyUrl: "",
       colours: { a: "#c6ff1f", k: "#050506" },
       pixels: [
@@ -117,7 +109,6 @@ window.SHOP = {
     {
       name: "PLUR Heart",
       blurb: "Pink, loud, and built to be handed over.",
-      price: 6,
       buyUrl: "",
       colours: { p: "#ff2a93", w: "#f4f2ec" },
       pixels: [
@@ -138,7 +129,6 @@ window.SHOP = {
     {
       name: "Night Shroom",
       blurb: "UV cap, acid spots. Glows under blacklight in spirit.",
-      price: 7,
       buyUrl: "",
       colours: { u: "#7a3bff", a: "#c6ff1f", w: "#f4f2ec" },
       pixels: [
@@ -159,7 +149,6 @@ window.SHOP = {
     {
       name: "Little Green Guy",
       blurb: "Came for the bass, stayed for the people.",
-      price: 7,
       buyUrl: "",
       colours: { a: "#c6ff1f", k: "#050506" },
       pixels: [
@@ -180,7 +169,6 @@ window.SHOP = {
     {
       name: "Your Design",
       blurb: "Your idea in fused beads. Simple shapes work best.",
-      price: 12,
       buyUrl: "",
       colours: { c: "#19e6ff" },
       pixels: [

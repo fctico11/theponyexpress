@@ -23,9 +23,25 @@
   const list = $("drop-chapters");
   const chapters = cur.chapters || [];
   list.parentElement.hidden = chapters.length === 0;
+  if (cur.zine) {
+    for (const field of ["tagline", "intro"]) {
+      const element = $(`zine-${field}`);
+      element.textContent = cur.zine[field] || "";
+      element.hidden = !cur.zine[field];
+    }
+    const closer = $("zine-closer");
+    closer.textContent = cur.zine.closer || "";
+    closer.hidden = !cur.zine.closer;
+  }
   chapters.forEach((c, i) => {
     const li = el("li");
-    li.append(el("span", "tracklist__no", String(i + 1).padStart(2, "0")), el("span", "tracklist__name", c));
+    const chapter = typeof c === "string" ? { title: c } : c;
+    const number = el("span", "tracklist__no", String(i + 1).padStart(2, "0"));
+    number.setAttribute("aria-hidden", "true");
+    const summary = el("div");
+    summary.append(el("strong", "tracklist__name", chapter.title));
+    if (chapter.description) summary.append(el("p", "tracklist__description", chapter.description));
+    li.append(number, summary);
     list.append(li);
   });
   $("drop-extras").textContent = cur.extras;

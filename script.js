@@ -1,40 +1,46 @@
-// Waitlist form.
-// TODO: not connected to a mailing list yet. Replace the body of `subscribe`
-// with a call to your provider (Mailchimp, Buttondown, ConvertKit, etc.).
-async function subscribe(email) {
-  const list = JSON.parse(localStorage.getItem("zebra-waitlist") || "[]");
-  if (!list.includes(email)) list.push(email);
-  localStorage.setItem("zebra-waitlist", JSON.stringify(list));
-}
-
+// Each waitlist form submits to the same server-side Resend endpoint.
 const form = document.getElementById("signup");
 const input = document.getElementById("email");
 const msg = document.getElementById("signup-msg");
+const submit = form?.querySelector('button[type="submit"]');
 
-function say(text, isError) {
+function say(text, isError = false, invalidEmail = false) {
   msg.textContent = text;
-  msg.classList.toggle("is-error", Boolean(isError));
-  input.setAttribute("aria-invalid", isError ? "true" : "false");
+  msg.classList.toggle("is-error", isError);
+  input.setAttribute("aria-invalid", String(invalidEmail));
 }
 
 // Pages without the signup form skip this part.
 if (form) form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (submit.disabled) return;
   const email = input.value.trim();
 
   if (!email) {
-    say("Pop your email in first so Marty knows where to find you.", true);
+    say("Pop your email in first so Marty knows where to find you.", true, true);
     input.focus();
     return;
   }
   if (!input.checkValidity()) {
-    say("That email doesn't look right. Check it and try again.", true);
+    say("That email doesn't look right. Check it and try again.", true, true);
     input.focus();
     return;
   }
 
+  submit.disabled = true;
+  say("Adding you to the waitlist…");
   try {
-    await subscribe(email);
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, website: form.elements.namedItem("website").value }),
+    });
+    if (response.status === 400) {
+      say("That email doesn't look right. Check it and try again.", true, true);
+      input.focus();
+      return;
+    }
+    if (!response.ok || (await response.json()).ok !== true) throw new Error("Waitlist signup failed");
     form.reset();
     // Swap the form for the "you're in" card, where Marty dances to celebrate
     const ask = document.getElementById("join-ask");
@@ -49,6 +55,8 @@ if (form) form.addEventListener("submit", async (event) => {
     }
   } catch {
     say("That didn't go through. Give it another try in a minute.", true);
+  } finally {
+    submit.disabled = false;
   }
 });
 

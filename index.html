@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="styles.css?v=74">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,11 @@
       <a href="shop.html">Shop</a>
       <a href="dancefloor.html">Dancefloor</a>
       <a href="arttent.html">Submit art</a>
+      <div class="nav-socials">
+        <a class="nav-social" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#instagram"></use></svg><span class="nav-social__label">Instagram</span></a>
+        <a class="nav-social" href="https://www.tiktok.com/@thezebraexpress" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#tiktok"></use></svg><span class="nav-social__label">TikTok</span></a>
+        <a class="nav-social" href="mailto:thezebraxpress@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#email"></use></svg><span class="nav-social__label">Email</span></a>
+      </div>
       <a class="btn btn--small" href="index.html#join">Join the waitlist</a>
     </nav>
   </header>
@@ -153,8 +158,8 @@
           <div class="ticket__main">
             <p class="ticket__head"><span>The Zebra Express</span><span>Admit one · monthly</span></p>
             <h3>General Admission</h3>
-            <p class="ticket__price"><strong>$6</strong><span>/ month</span></p>
-            <p class="ticket__year">or $60 for the year, two months free</p>
+            <p class="ticket__price"><strong>$</strong><span>/ month</span></p>
+            <p class="ticket__year">or $ for the year</p>
             <ul>
               <li>The zine</li>
               <li>A flyer print and stickers</li>
@@ -181,8 +186,8 @@
               <h3>VIP</h3>
               <p class="ticket__stamp" aria-hidden="true">Kandi<br>inside</p>
             </div>
-            <p class="ticket__price"><strong>$10</strong><span>/ month</span></p>
-            <p class="ticket__year">or $100 for the year, two months free</p>
+            <p class="ticket__price"><strong>$</strong><span>/ month</span></p>
+            <p class="ticket__year">or $ for the year</p>
             <ul>
               <li><strong>Everything in GA</strong></li>
               <li>Two hand-strung kandi singles (one to keep, one to trade)</li>
@@ -233,10 +238,11 @@
           <h2>Join the waitlist</h2>
           <p>Leave your email and we'll let you know when subscriptions open for <strong>Acid Techno</strong>.</p>
 
-          <form class="signup" id="signup" novalidate>
+          <form class="signup" id="signup" action="/api/waitlist" method="post" novalidate>
+            <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
             <label for="email">Email address</label>
             <div class="signup__row">
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
+              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
               <button class="btn" type="submit">Join the waitlist</button>
             </div>
             <p class="signup__msg" id="signup-msg" role="status" aria-live="polite"></p>
@@ -274,11 +280,15 @@
       <a href="faq.html">FAQ</a>
       <a href="#privacy" data-modal="privacy">Privacy</a>
       <a href="index.html#join">Join</a>
-      <a class="footer__ig" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank">Instagram @thezebraexpress</a>
+    </nav>
+    <nav class="footer__contact" aria-label="Social and contact">
+      <a href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#instagram"></use></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@thezebraexpress" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#tiktok"></use></svg>TikTok</a>
+      <a href="mailto:thezebraxpress@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#email"></use></svg>thezebraxpress@gmail.com</a>
     </nav>
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

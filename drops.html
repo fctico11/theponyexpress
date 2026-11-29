@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Issue 001 — Acid Techno | The Zebra Express</title>
-  <meta name="description" content="Follow the bassline. The Zebra Express Founders Edition is dedicated to acid techno and the sound that pulls you back onto the floor.">
+  <meta name="description" content="The Zebra Express Founders Edition is dedicated to acid techno, with an 8-page zine, art print, stickers, and a few surprises in the mail.">
   <!-- Social share card. URLs must be absolute. Using the Vercel address until thezebraexpress.com is verified; swap it back then. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Zebra Express">
   <meta property="og:title" content="Issue 001 — Acid Techno | The Zebra Express">
-  <meta property="og:description" content="Follow the bassline. The Founders Edition is dedicated to acid techno and the sound that pulls you back onto the floor.">
+  <meta property="og:description" content="The Founders Edition is dedicated to acid techno, with an 8-page zine, art print, stickers, and a few surprises in the mail.">
   <meta property="og:url" content="https://theponyexpress.vercel.app/drops.html">
   <meta property="og:image" content="https://theponyexpress.vercel.app/images/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=72">
+  <link rel="stylesheet" href="styles.css?v=75">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,11 @@
       <a href="shop.html">Shop</a>
       <a href="dancefloor.html">Dancefloor</a>
       <a href="arttent.html">Submit art</a>
+      <div class="nav-socials">
+        <a class="nav-social" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#instagram"></use></svg><span class="nav-social__label">Instagram</span></a>
+        <a class="nav-social" href="https://www.tiktok.com/@thezebraexpress" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#tiktok"></use></svg><span class="nav-social__label">TikTok</span></a>
+        <a class="nav-social" href="mailto:thezebraxpress@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#email"></use></svg><span class="nav-social__label">Email</span></a>
+      </div>
       <a class="btn btn--small" href="#join">Join the waitlist</a>
     </nav>
   </header>
@@ -77,7 +82,7 @@
 
         <dl class="flyer__details">
           <div><dt>Ships</dt><dd id="drop-when">Date coming soon</dd></div>
-          <div><dt>Admission</dt><dd>GA $6/mo · VIP $10/mo</dd></div>
+          <div><dt>Admission</dt><dd>GA $/mo · VIP $/mo</dd></div>
         </dl>
         <p class="flyer__dress">Dress code <span>· Neon</span></p>
 
@@ -100,16 +105,18 @@
       <div class="teaser__copy">
         <h2>The sound of Issue 001</h2>
         <div class="teaser__blurb" id="drop-blurb">
-          <p>Our first issue is dedicated to acid techno and the kind of bassline that pulls you back onto the floor just when you were about to leave.</p>
+          <p>Our first issue is dedicated to acid techno and the kind of hypnotic beat that keeps you on the dancefloor all night long.</p>
         </div>
-        <p class="teaser__extras"><span>In the bag</span> <span id="drop-extras">Everyone gets flyer art and stickers. VIP adds two kandi singles (one to keep, one to trade), a trinket and a perler.</span></p>
+        <p class="teaser__extras"><span>In the envelope</span> <span id="drop-extras">An 8-page zine, an art print, stickers, and a few Founders Edition goodies we’re keeping under wraps.</span></p>
       </div>
 
-      <div class="tracklist" hidden>
-        <p class="tracklist__head"><span>The zine</span><span>Side A</span></p>
+      <section class="tracklist" aria-labelledby="zine-title" hidden>
+        <h3 class="tracklist__head" id="zine-title">The zine</h3>
+        <p class="tracklist__tagline" id="zine-tagline" hidden></p>
+        <p class="tracklist__intro" id="zine-intro" hidden></p>
         <ol id="drop-chapters"></ol>
-        <p class="tracklist__foot">Chapter titles only. The rest is in the envelope.</p>
-      </div>
+        <p class="tracklist__foot" id="zine-closer">The rest is in the envelope.</p>
+      </section>
     </section>
 
     <!-- OPEN CALL -->
@@ -138,10 +145,11 @@
           <p class="tag">Get on the route</p>
           <h2>Join the waitlist</h2>
           <p>Leave your email and we'll let you know when subscriptions open for <strong data-drop-title>Acid Techno</strong>.</p>
-          <form class="signup" id="signup" novalidate>
+          <form class="signup" id="signup" action="/api/waitlist" method="post" novalidate>
+            <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
             <label for="email">Email address</label>
             <div class="signup__row">
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
+              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-note signup-msg">
               <button class="btn" type="submit">Join the waitlist</button>
             </div>
             <p class="signup__msg" id="signup-msg" role="status" aria-live="polite"></p>
@@ -177,13 +185,17 @@
       <a href="faq.html">FAQ</a>
       <a href="#privacy" data-modal="privacy">Privacy</a>
       <a href="#join">Join</a>
-      <a class="footer__ig" href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank">Instagram @thezebraexpress</a>
+    </nav>
+    <nav class="footer__contact" aria-label="Social and contact">
+      <a href="https://www.instagram.com/thezebraexpress/" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#instagram"></use></svg>Instagram</a>
+      <a href="https://www.tiktok.com/@thezebraexpress" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#tiktok"></use></svg>TikTok</a>
+      <a href="mailto:thezebraxpress@gmail.com"><svg class="social-icon" aria-hidden="true" focusable="false"><use href="images/social-icons.svg#email"></use></svg>thezebraxpress@gmail.com</a>
     </nav>
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
 
-  <script src="drops-data.js?v=8"></script>
-  <script src="drops.js?v=5"></script>
-  <script src="script.js?v=7"></script>
+  <script src="drops-data.js?v=11"></script>
+  <script src="drops.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

@@ -9,7 +9,8 @@
 //             the date: the page says "date coming soon" and hides the countdown.
 //   kicker:   one short line under the title
 //   blurb:    a few sentences on what it's about. Tease the theme, not the contents.
-//   chapters: optional chapter titles for the teaser tracklist
+//   zine:     optional tagline, intro and closer for the zine preview
+//   chapters: optional chapter titles or { title, description } entries
 //   extras:   one line about the stickers, trinkets and art, without spoilers
 //
 // past: drops that have gone out, newest first. Each one:
@@ -24,9 +25,19 @@ window.DROPS = {
     ships: "",
     kicker: "Follow the bassline.",
     blurb: [
-      "Our first issue is dedicated to acid techno and the kind of bassline that pulls you back onto the floor just when you were about to leave.",
+      "Our first issue is dedicated to acid techno and the kind of hypnotic beat that keeps you on the dancefloor all night long.",
     ],
-    extras: "Everyone gets flyer art and stickers. VIP adds two kandi singles (one to keep, one to trade), a trinket and a perler.",
+    extras: "An 8-page zine, an art print, stickers, and a few Founders Edition goodies we’re keeping under wraps.",
+    zine: {
+      tagline: "8 pages of underground goodness.",
+      intro: "This month, we’re turning up the resonance and diving headfirst into acid techno, from the accidental birth of an iconic sound to the underground parties that refused to die.",
+    },
+    chapters: [
+      { title: "The Sound", description: "Acid techno, the TB-303, and the art of the squelch." },
+      { title: "The Scene", description: "Free parties, sound systems, and a rebellion powered by repetitive beats." },
+      { title: "Tune In", description: "Handpicked tracks, legendary artists, and underground discoveries." },
+      { title: "Side Quest", description: "The rest? You’ll have to check your mailbox." },
+    ],
   },
 
   past: [],
