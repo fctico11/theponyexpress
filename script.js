@@ -149,7 +149,7 @@ if (input) input.addEventListener("input", () => {
   let desktopReady = false;
   let mobileReady = false;
 
-  function mount() {
+  function mount(reveal = false) {
     if (inSection.matches && !mobileReady) {
       mobileReady = true;
       for (const section of sections) {
@@ -157,21 +157,43 @@ if (input) input.addEventListener("input", () => {
         canvas.removeAttribute("id");
         canvas.className = "trip--section";
         section.prepend(canvas);
-        trip(canvas, [section]);
+        trip(canvas, [section], reveal);
       }
     }
     if (!inSection.matches && !desktopReady) {
       desktopReady = true;
-      trip(backdrop, sections);
+      trip(backdrop, sections, reveal);
     }
   }
-  inSection.addEventListener("change", mount);
-  mount();
+  inSection.addEventListener("change", () => mount());
+  mount(true);
 })();
 
-function trip(canvas, sections) {
+function trip(canvas, sections, reveal) {
+  function revealBackground() {
+    if (!reveal || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    function finish() {
+      canvas.classList.remove("trip--reveal");
+      canvas.removeEventListener("animationend", finish);
+      canvas.removeEventListener("animationcancel", finish);
+    }
+
+    canvas.addEventListener("animationend", finish);
+    canvas.addEventListener("animationcancel", finish);
+    canvas.classList.add("trip--reveal");
+  }
+
+  function showFallback() {
+    canvas.classList.add("trip--fallback");
+    revealBackground();
+  }
+
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
-  if (!gl) return;
+  if (!gl) {
+    showFallback();
+    return;
+  }
 
   const vert = `
     attribute vec2 a;
@@ -446,13 +468,19 @@ function trip(canvas, sections) {
   }
   const vs = compile(gl.VERTEX_SHADER, vert);
   const fs = compile(gl.FRAGMENT_SHADER, frag);
-  if (!vs || !fs) return;
+  if (!vs || !fs) {
+    showFallback();
+    return;
+  }
 
   const prog = gl.createProgram();
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    showFallback();
+    return;
+  }
   gl.useProgram(prog);
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -472,6 +500,7 @@ function trip(canvas, sections) {
     mouse.tx = e.clientX / window.innerWidth;
     mouse.ty = 1 - e.clientY / window.innerHeight;
   }, { passive: true });
+  let painted = false;
 
   function resize() {
     // Soft stripes don't need full resolution; keep the GPU cost low.
@@ -480,7 +509,7 @@ function trip(canvas, sections) {
     const scale = Math.min(window.devicePixelRatio || 1, 1.5, 2048 / clientHeight) * 0.75;
     const width = Math.max(1, Math.round(clientWidth * scale));
     const height = Math.max(1, Math.round(clientHeight * scale));
-    if (canvas.width === width && canvas.height === height) return;
+    if (painted && canvas.width === width && canvas.height === height) return;
     canvas.width = width;
     canvas.height = height;
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -494,6 +523,10 @@ function trip(canvas, sections) {
     gl.uniform1f(uTime, seconds);
     gl.uniform2f(uMouse, mouse.x, mouse.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!painted) {
+      painted = true;
+      revealBackground();
+    }
   }
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");

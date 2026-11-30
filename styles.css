@@ -120,8 +120,7 @@ a { color: inherit; }
   height: 100%;
   z-index: -1;
   pointer-events: none;
-  /* shown until WebGL paints, and if it can't */
-  background:
+  --trip-fallback:
     repeating-linear-gradient(115deg, var(--ink) 0 38px, transparent 38px 76px),
     linear-gradient(135deg, var(--acid), var(--pink) 45%, var(--uv) 75%, var(--cyan));
 }
@@ -130,18 +129,29 @@ a { color: inherit; }
 .window > .trip--section { position: absolute; display: none; }
 
 #trip[data-mode="frequency"], .window > .trip--section[data-mode="frequency"] {
-  background:
+  --trip-fallback:
     radial-gradient(ellipse at left bottom, rgb(25 230 255 / 0.2), transparent 55%),
     radial-gradient(ellipse at right top, rgb(255 42 147 / 0.18), transparent 55%),
     var(--ink);
 }
 
 #trip[data-mode="acid"], .window > .trip--section[data-mode="acid"] {
-  background:
+  --trip-fallback:
     repeating-linear-gradient(0deg, rgb(5 5 6 / 0.35) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(90deg, transparent 0 12px, rgb(25 230 105 / 0.11) 12px 14px, transparent 14px 24px),
     radial-gradient(ellipse at top, #123520, #050b08);
 }
+
+.trip--fallback { background: var(--trip-fallback); }
+@media (scripting: none) {
+  #trip { background: var(--trip-fallback); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trip--reveal { animation: trip-reveal 350ms ease-out; }
+  .home-page .trip--reveal { animation-duration: 650ms; animation-timing-function: ease-in-out; }
+}
+@keyframes trip-reveal { from { opacity: 0; } }
 
 @media (max-width: 1000px), (pointer: coarse) {
   /* Keep animated layers in the same scroll space as the section they paint. */
