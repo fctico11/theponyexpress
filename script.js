@@ -169,6 +169,48 @@ if (input) input.addEventListener("input", () => {
   mount(true);
 })();
 
+// Bring the outgoing background down before Home fades its stripes up.
+(function easeIntoHome() {
+  if (!document.getElementById("trip") || document.body.classList.contains("home-page")) return;
+
+  const home = new URL("index.html", document.baseURI);
+  const root = new URL("./", home);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const duration = 130;
+  let exit = [];
+  let navigation;
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey
+        || event.shiftKey || event.altKey || reducedMotion.matches) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const destination = new URL(link.href);
+    if (destination.origin !== home.origin || destination.search || destination.hash
+        || (destination.pathname !== home.pathname && destination.pathname !== root.pathname)) return;
+
+    const backgrounds = [...document.querySelectorAll("#trip, .trip--section")]
+      .filter((canvas) => canvas.clientWidth && canvas.animate);
+    if (!backgrounds.length) return;
+
+    event.preventDefault();
+    if (exit.length) return;
+
+    exit = backgrounds.map((canvas) => canvas.animate(
+      [{ opacity: getComputedStyle(canvas).opacity }, { opacity: 0 }],
+      { duration, easing: "ease-in", fill: "forwards" },
+    ));
+    navigation = window.setTimeout(() => window.location.assign(destination.href), duration);
+  });
+
+  window.addEventListener("pagehide", () => window.clearTimeout(navigation));
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    exit.forEach((animation) => animation.cancel());
+    exit = [];
+  });
+})();
+
 function trip(canvas, sections, reveal) {
   function revealBackground() {
     if (!reveal || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
