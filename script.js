@@ -1,48 +1,60 @@
 // Each waitlist form submits to the same server-side Resend endpoint.
-const form = document.getElementById("signup");
-const input = document.getElementById("email");
-const msg = document.getElementById("signup-msg");
-const submit = form?.querySelector('button[type="submit"]');
+function bindWaitlist(form, onSuccess) {
+  const input = form.elements.namedItem("email");
+  const msg = form.querySelector(".signup__msg");
+  const submit = form.querySelector('button[type="submit"]');
 
-function say(text, isError = false, invalidEmail = false) {
-  msg.textContent = text;
-  msg.classList.toggle("is-error", isError);
-  input.setAttribute("aria-invalid", String(invalidEmail));
-}
-
-// Pages without the signup form skip this part.
-if (form) form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (submit.disabled) return;
-  const email = input.value.trim();
-
-  if (!email) {
-    say("Pop your email in first so Marty knows where to find you.", true, true);
-    input.focus();
-    return;
-  }
-  if (!input.checkValidity()) {
-    say("That email doesn't look right. Check it and try again.", true, true);
-    input.focus();
-    return;
+  function say(text, isError = false, invalidEmail = false) {
+    msg.textContent = text;
+    msg.classList.toggle("is-error", isError);
+    input.setAttribute("aria-invalid", String(invalidEmail));
   }
 
-  submit.disabled = true;
-  say("Adding you to the waitlist…");
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, website: form.elements.namedItem("website").value }),
-    });
-    if (response.status === 400) {
-      say("That email doesn't look right. Check it and try again.", true, true);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const email = input.value.trim();
+
+    if (!email || !input.checkValidity()) {
+      say(email ? "That email doesn't look right. Check it and try again." : "Pop your email in first so Marty knows where to find you.", true, true);
       input.focus();
       return;
     }
-    if (!response.ok || (await response.json()).ok !== true) throw new Error("Waitlist signup failed");
-    form.reset();
-    // Swap the form for the "you're in" card, where Marty dances to celebrate
+
+    submit.disabled = true;
+    say("Adding you to the waitlist…");
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, website: form.elements.namedItem("website").value }),
+      });
+      if (response.status === 400) {
+        say("That email doesn't look right. Check it and try again.", true, true);
+        input.focus();
+        return;
+      }
+      if (!response.ok || (await response.json()).ok !== true) throw new Error("Waitlist signup failed");
+      form.reset();
+      say("");
+      onSuccess();
+    } catch {
+      say("That didn't go through. Give it another try in a minute.", true);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  input.addEventListener("input", () => {
+    if (msg.classList.contains("is-error")) say("");
+  });
+}
+
+(function inlineWaitlist() {
+  const form = document.getElementById("signup");
+  if (!form) return;
+
+  bindWaitlist(form, () => {
     const ask = document.getElementById("join-ask");
     const done = document.getElementById("join-done");
     if (ask && done) {
@@ -51,18 +63,79 @@ if (form) form.addEventListener("submit", async (event) => {
       done.querySelector("h2").focus({ preventScroll: true });
       done.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
-      say("You're on the waitlist. Marty's lacing up.");
+      form.querySelector(".signup__msg").textContent = "You're on the waitlist. Marty's lacing up.";
     }
-  } catch {
-    say("That didn't go through. Give it another try in a minute.", true);
-  } finally {
-    submit.disabled = false;
-  }
-});
+  });
+})();
 
-if (input) input.addEventListener("input", () => {
-  if (msg.classList.contains("is-error")) say("");
-});
+(function waitlistOverlay() {
+  if (typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) return;
+
+  const links = 'a[href="#join"], a[href="index.html#join"]';
+  document.querySelectorAll(links).forEach((link) => link.setAttribute("aria-haspopup", "dialog"));
+  let dialog;
+  let trigger;
+
+  function build() {
+    dialog = document.createElement("dialog");
+    dialog.className = "modal waitlist-modal";
+    dialog.setAttribute("aria-labelledby", "waitlist-title");
+    dialog.innerHTML = `
+      <div class="modal__inner">
+        <div class="waitlist-modal__head">
+          <h2 id="waitlist-title" tabindex="-1" autofocus>Join the waitlist</h2>
+          <button class="modal__close" type="button">Close</button>
+        </div>
+        <div class="join__ask">
+          <p>Leave your email and we’ll let you know when subscriptions open.</p>
+          <form class="signup" action="/api/waitlist" method="post" novalidate>
+            <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+            <label for="waitlist-email">Email address</label>
+            <div class="signup__row">
+              <input id="waitlist-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required aria-describedby="waitlist-note waitlist-message">
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="signup__msg" id="waitlist-message" role="status" aria-live="polite"></p>
+            <p class="signup__note" id="waitlist-note">A few letters a year, never spam. Leave whenever you like. <a href="#privacy" data-modal="privacy">Privacy</a></p>
+          </form>
+        </div>
+        <p class="waitlist-modal__done" hidden>Watch your inbox for the signup link when subscriptions open.</p>
+      </div>`;
+
+    document.body.append(dialog);
+    const heading = dialog.querySelector("h2");
+    bindWaitlist(dialog.querySelector("form"), () => {
+      dialog.querySelector(".join__ask").hidden = true;
+      dialog.querySelector(".waitlist-modal__done").hidden = false;
+      heading.textContent = "You're in.";
+      if (dialog.open) heading.focus({ preventScroll: true });
+    });
+    dialog.querySelector(".modal__close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      const returnTo = trigger?.getClientRects().length ? trigger : document.querySelector(".nav-toggle");
+      returnTo?.focus({ preventScroll: true });
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.(links);
+    if (!link) return;
+
+    event.preventDefault();
+    if (!dialog) build();
+    if (dialog.open) return;
+    trigger = link;
+    dialog.showModal();
+    const email = dialog.querySelector("#waitlist-email");
+    if (email.getClientRects().length && window.matchMedia("(pointer: fine)").matches) {
+      email.focus({ preventScroll: true });
+    }
+  });
+})();
 
 // Repeat the desktop ticker far enough to cover the viewport throughout the loop.
 (function ticker() {
@@ -176,7 +249,7 @@ if (input) input.addEventListener("input", () => {
   const home = new URL("index.html", document.baseURI);
   const root = new URL("./", home);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 130;
+  const duration = 80;
   let exit = [];
   let navigation;
 

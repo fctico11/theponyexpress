@@ -149,7 +149,7 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: no-preference) {
   .trip--reveal { animation: trip-reveal 350ms ease-out; }
-  .home-page .trip--reveal { animation-duration: 650ms; animation-timing-function: ease-in-out; }
+  .home-page .trip--reveal { animation-duration: 400ms; animation-timing-function: ease-in-out; }
 }
 @keyframes trip-reveal { from { opacity: 0; } }
 
@@ -777,18 +777,19 @@ a { color: inherit; }
 /* ---------- Footer ---------- */
 
 .site-footer {
+  container-type: inline-size;
   padding: clamp(3.5rem, 8vw, 6rem) var(--pad) 2rem;
   border-top: 2px solid var(--acid);
 }
 .footer__big {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(1.9rem, 7vw, 6.5rem);
+  font-size: min(6.5rem, 5.6cqi);
   line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   text-shadow: var(--echo);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 .site-footer nav {
   display: flex;
@@ -1609,7 +1610,6 @@ a { color: inherit; }
   .shop-hero .lede { font-size: 1rem; }
   .products { gap: 0.65rem; }
   .product__art { aspect-ratio: 4 / 3; }
-  .footer__big--shop { font-size: min(7.2vw, 2.1rem); text-wrap: nowrap; }
 }
 @media (max-width: 359px) {
   .products { grid-template-columns: minmax(0, 1fr); }
@@ -1900,6 +1900,18 @@ a { color: inherit; }
 }
 .modal__close:hover { background: var(--white); }
 body:has(.modal[open]) { overflow: hidden; }
+
+.waitlist-modal {
+  width: min(33rem, calc(100% - 2.5rem));
+  max-height: 85dvh;
+  box-shadow: 6px 6px 0 var(--pink), 12px 12px 0 var(--uv);
+}
+.waitlist-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.waitlist-modal__head .modal__close { position: static; margin: 0; min-height: 2.75rem; }
+.waitlist-modal .signup { margin-top: 1.25rem; }
+.waitlist-modal .signup__row { display: grid; gap: 0.65rem; }
+.waitlist-modal .signup__msg { color: var(--acid); }
+.waitlist-modal .signup__msg.is-error { color: var(--pink); }
 
 /* ==========================================================================
    Tickets: the GA and VIP tiers (home page), drawn as rave tickets
