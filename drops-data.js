@@ -24,7 +24,7 @@ window.DROPS = {
     title: "Acid Techno",
     edition: "The Founders Edition",
     ships: "",
-    kicker: "Follow the bassline.",
+    kicker: "Step to the rhythm",
     blurb: [
       "Our first issue dives headfirst into acid techno and the kind of hypnotic beat that keeps you on the dancefloor all night long.",
     ],

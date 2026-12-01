@@ -640,10 +640,16 @@ a { color: inherit; }
 .sets:not(.inside__sets) li:nth-child(5n + 4):hover :is(.sets__time, .sets__kind, p) { color: var(--white); }
 
 .inside__lineup {
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.45rem;
   font-size: clamp(1.6rem, 3.4vw, 2.8rem);
   letter-spacing: -0.025em;
   text-shadow: var(--echo);
+}
+.inside__lineup-note {
+  margin: 0 0 1.15rem;
+  color: var(--acid);
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  font-weight: 700;
 }
 .inside__sets li {
   grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 2fr);
@@ -668,11 +674,25 @@ a { color: inherit; }
 .inside__sets p { margin: 0; }
 .inside__sets li.inside__vip {
   margin-top: 0.7rem;
-  padding-inline: 0.85rem;
   background: rgb(198 255 31 / 0.06);
   border-block-color: rgb(198 255 31 / 0.3);
 }
 .inside__vip h4 { color: var(--acid); }
+.inside__flowstar {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin-inline-start: 0.25em;
+  vertical-align: middle;
+  filter: drop-shadow(0 0 3px rgb(198 255 31 / 0.55));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inside__flowstar { animation: inside-flowstar-spin 4.2s cubic-bezier(0.18, 0.17, 0.26, 1) infinite; }
+}
+@keyframes inside-flowstar-spin {
+  0% { transform: rotate(0turn); }
+  81%, 100% { transform: rotate(2turn); }
+}
 .inside__access { margin-top: 1rem; }
 .inside__next { margin-top: clamp(1.4rem, 3vw, 2rem); }
 .inside__next .btn {
@@ -2306,15 +2326,6 @@ body:has(.modal[open]) { overflow: hidden; }
 .flyer__details div + div { border-left: 1px dashed rgb(244 242 236 / 0.3); }
 .flyer__details dt { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pink); }
 .flyer__details dd { margin: 0.3rem 0 0; font-family: var(--mono); font-size: 0.85rem; text-wrap: balance; }
-.flyer__dress {
-  margin-top: 0.55rem;
-  color: var(--dim);
-  font: 0.68rem var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.flyer__dress span { color: var(--pink); }
-
 .clock { display: flex; justify-content: center; gap: clamp(0.5rem, 2vw, 1rem); }
 .clock[hidden] { display: none; }
 .clock div { min-width: 4.5rem; border: 2px solid var(--line); padding: 0.6rem 0.4rem; background: rgb(0 0 0 / 0.4); }
@@ -2369,6 +2380,19 @@ body:has(.modal[open]) { overflow: hidden; }
   [data-scroll-reveal="story"] > .reveal-in {
     animation: story-reveal 440ms ease-out var(--reveal-delay, 0ms) backwards;
   }
+  [data-scroll-reveal="set-times"] > .reveal-in {
+    animation: set-times-reveal 720ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-scroll-reveal="set-times"] > .reveal-in::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--row);
+    pointer-events: none;
+    transform-origin: left;
+    animation: set-times-sweep 720ms ease-out var(--reveal-delay, 0ms) both;
+  }
   [data-scroll-reveal="matrix"] > .reveal-in { position: relative; overflow: clip; }
   [data-scroll-reveal="matrix"] > .reveal-in > * {
     animation: matrix-reveal 500ms steps(10, end) var(--reveal-delay, 0ms) backwards;
@@ -2386,6 +2410,15 @@ body:has(.modal[open]) { overflow: hidden; }
 }
 @keyframes story-reveal {
   from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes set-times-reveal {
+  from { opacity: 0; transform: translateY(44px); }
+  55% { opacity: 1; }
+}
+@keyframes set-times-sweep {
+  from { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 0.85; }
+  to { opacity: 0; transform: scaleX(1); }
 }
 @keyframes matrix-reveal {
   from { clip-path: inset(0 0 100% 0); }

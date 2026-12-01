@@ -174,17 +174,24 @@ function bindWaitlist(form, onSuccess) {
   const rows = document.querySelectorAll("[data-scroll-reveal] > li");
   if (!rows.length || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.filter((entry) => entry.isIntersecting).forEach(({ target }, index) => {
-      target.style.setProperty("--reveal-delay", `${index * 75}ms`);
-      target.classList.replace("reveal-pending", "reveal-in");
-      observer.unobserve(target);
-    });
-  }, { threshold: 0.12 });
+  function makeObserver(stagger, options) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach(({ target }, index) => {
+        target.style.setProperty("--reveal-delay", `${index * stagger}ms`);
+        target.classList.replace("reveal-pending", "reveal-in");
+        observer.unobserve(target);
+      });
+    }, options);
+    return observer;
+  }
+
+  const observer = makeObserver(75, { threshold: 0.12 });
+  const lineupObserver = makeObserver(105, { rootMargin: "0px 0px -14% 0px" });
 
   rows.forEach((row) => {
     row.classList.add("reveal-pending");
-    observer.observe(row);
+    const rowObserver = row.parentElement.dataset.scrollReveal === "set-times" ? lineupObserver : observer;
+    rowObserver.observe(row);
   });
 })();
 

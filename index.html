@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=89">
+  <link rel="stylesheet" href="styles.css?v=94">
 </head>
 <body class="home-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -115,7 +115,8 @@
         </figure>
       </div>
       <h3 class="inside__lineup" id="set-times">Set times</h3>
-      <ol class="sets inside__sets" aria-labelledby="set-times">
+      <p class="inside__lineup-note" id="set-times-note">What comes in your envelope each month</p>
+      <ol class="sets inside__sets" aria-labelledby="set-times" aria-describedby="set-times-note" data-scroll-reveal="set-times">
         <li>
           <span class="sets__time">23:00</span>
           <h4>Zine <span>The Headliner</span></h4>
@@ -133,12 +134,20 @@
         </li>
         <li>
           <span class="sets__time">03:30</span>
-          <h4>Side Quests</h4>
+          <h4>Side Quests <span>Surprise Set</span></h4>
           <p>Look out for quizzes, DIY projects, interactive extras, and more. The lineup changes from drop to drop.</p>
         </li>
         <li class="inside__vip">
           <span class="sets__time">05:00</span>
-          <h4>VIP extra <span>The Kandi Bag</span></h4>
+          <h4>VIP extra <svg class="inside__flowstar" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path fill="var(--acid)" d="M20 20 14 10Q18 7 20 2Q22 7 26 10Z"/>
+            <path fill="var(--pink)" d="M20 20 26 10Q31 12 36 11Q33 15 32 20Z"/>
+            <path fill="var(--cyan)" d="M20 20 32 20Q33 25 36 29Q31 28 26 30Z"/>
+            <path fill="var(--acid)" d="M20 20 26 30Q22 33 20 38Q18 33 14 30Z"/>
+            <path fill="var(--pink)" d="M20 20 14 30Q9 28 4 29Q7 25 8 20Z"/>
+            <path fill="var(--uv)" d="M20 20 8 20Q7 15 4 11Q9 12 14 10Z"/>
+            <path fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" transform="translate(40 0) scale(-1 1)" d="M20 19.5c1.1-.7 2.3.4 1.8 1.6-.7 1.7-3.3 1.8-4.5.1-1.5-2.1.1-5 3.1-5.2 3.3-.2 5.9 2.8 5.1 6.1-.9 3.8-5.2 5.5-8.7 3.7-3.9-2-4.6-7.3-1.9-10.5"/>
+          </svg><span>The Kandi Bag</span></h4>
           <p>Two kandi singles (one to keep, one to trade), a little trinket, and a perler.</p>
         </li>
       </ol>
@@ -290,6 +299,6 @@
     <p class="footer__fine">© 2026 The Zebra Express.</p>
   </footer>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
