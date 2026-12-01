@@ -362,7 +362,8 @@ a { color: inherit; }
     transition-delay: 0s;
   }
   .is-open .site-menu { transform: translateY(0); }
-  body:has(.site-header.is-open) { overflow: hidden; }
+  /* Lock the viewport without turning body into the sticky header's scroll container. */
+  html:has(.site-header.is-open) { overflow-y: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-toggle span, .site-menu, .site-menu-backdrop { transition: none; }
@@ -1948,6 +1949,7 @@ body:has(.modal[open]) { overflow: hidden; }
   box-shadow: 6px 6px 0 var(--pink), 12px 12px 0 var(--uv);
 }
 .waitlist-modal__head { padding-inline-end: 1.9rem; }
+.waitlist-modal__head h2:focus { outline: none; }
 .waitlist-modal__head .modal__close {
   position: absolute;
   inset-block-start: 0.4rem;
