@@ -84,7 +84,7 @@ function bindWaitlist(form, onSuccess) {
       <div class="modal__inner">
         <div class="waitlist-modal__head">
           <h2 id="waitlist-title" tabindex="-1" autofocus>Join the waitlist</h2>
-          <button class="modal__close" type="button">Close</button>
+          <button class="modal__close" type="button" aria-label="Close waitlist"><span aria-hidden="true">×</span></button>
         </div>
         <div class="join__ask">
           <p>Leave your email and we’ll let you know when subscriptions open.</p>
@@ -115,7 +115,8 @@ function bindWaitlist(form, onSuccess) {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
-      const returnTo = trigger?.getClientRects().length ? trigger : document.querySelector(".nav-toggle");
+      const returnTo = trigger?.getClientRects().length && !trigger.closest("[inert]")
+        ? trigger : document.querySelector(".nav-toggle");
       returnTo?.focus({ preventScroll: true });
     });
   }
@@ -134,6 +135,56 @@ function bindWaitlist(form, onSuccess) {
     if (email.getClientRects().length && window.matchMedia("(pointer: fine)").matches) {
       email.focus({ preventScroll: true });
     }
+  });
+})();
+
+// Fit each footer sign-off to the mobile width using its rendered font.
+(function fitFooterSignoff() {
+  const signoff = document.querySelector(".footer__big");
+  if (!signoff) return;
+
+  const mobile = window.matchMedia("(max-width: 860px)");
+  const textRange = document.createRange();
+  textRange.selectNodeContents(signoff);
+
+  function fit() {
+    if (!mobile.matches) return;
+    const textWidth = textRange.getBoundingClientRect().width;
+    if (!textWidth) return;
+
+    const fontSize = parseFloat(getComputedStyle(signoff).fontSize);
+    // Leave room on both edges for the offset text shadow.
+    const fitted = (signoff.clientWidth - 2) / (textWidth / fontSize + 0.18);
+    signoff.style.setProperty("--footer-fit", `${Math.floor(fitted * 10) / 10}px`);
+  }
+
+  let width;
+  const observer = new ResizeObserver(([entry]) => {
+    if (width === entry.contentRect.width) return;
+    width = entry.contentRect.width;
+    fit();
+  });
+  observer.observe(signoff);
+  mobile.addEventListener("change", fit);
+  document.fonts.ready.then(fit);
+})();
+
+// Reveal each marked list entry the first time it scrolls into view.
+(function revealLists() {
+  const rows = document.querySelectorAll("[data-scroll-reveal] > li");
+  if (!rows.length || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach(({ target }, index) => {
+      target.style.setProperty("--reveal-delay", `${index * 75}ms`);
+      target.classList.replace("reveal-pending", "reveal-in");
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.12 });
+
+  rows.forEach((row) => {
+    row.classList.add("reveal-pending");
+    observer.observe(row);
   });
 })();
 
@@ -191,19 +242,31 @@ function bindWaitlist(form, onSuccess) {
     panel.append(copy);
   });
 
+  const backdrop = document.createElement("div");
+  backdrop.className = "site-menu-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  const pageContent = document.querySelectorAll(".skip, main, .site-footer");
+  let isOpen;
+
   function set(open) {
+    if (open === isOpen) return;
+    isOpen = open;
+    if (!open && panel.contains(document.activeElement)) button.focus({ preventScroll: true });
     header.classList.toggle("is-open", open);
+    panel.inert = !open;
+    pageContent.forEach((element) => { element.inert = open; });
     button.setAttribute("aria-expanded", String(open));
     button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
   set(false);
   header.append(button, panel);
+  header.after(backdrop);
 
-  button.addEventListener("click", () => set(!header.classList.contains("is-open")));
-  panel.addEventListener("click", (event) => { if (event.target.closest("a")) set(false); });
+  button.addEventListener("click", () => set(!isOpen));
+  header.addEventListener("click", (event) => { if (event.target.closest("a")) set(false); });
   document.addEventListener("click", (event) => { if (!header.contains(event.target)) set(false); });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !header.classList.contains("is-open")) return;
+    if (event.key !== "Escape" || !isOpen) return;
     set(false);
     button.focus();
   });

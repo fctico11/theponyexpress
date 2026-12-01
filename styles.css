@@ -306,12 +306,14 @@ a { color: inherit; }
   max-height: calc(100vh - 4rem);
   max-height: calc(100dvh - 4rem);
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: 0.5rem var(--pad) 1.5rem;
   background: var(--ink);
   border-top: 1px solid var(--line);
   border-bottom: 2px solid var(--acid);
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.6);
 }
+.site-menu-backdrop { display: none; }
 .site-menu a {
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
@@ -334,9 +336,37 @@ a { color: inherit; }
 @media (max-width: 1000px) {
   .nav-socials { display: none; }
   .nav-toggle { display: inline-flex; }
-  .is-open .site-menu { display: flex; }
+  .site-menu, .site-menu-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms ease, visibility 0s linear 220ms;
+  }
+  .site-menu {
+    display: flex;
+    transform: translateY(-0.5rem);
+    transition: opacity 220ms ease, transform 220ms ease, visibility 0s linear 220ms;
+  }
+  .site-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: rgb(5 5 6 / 0.84);
+    touch-action: none;
+  }
+  .is-open .site-menu, .site-header.is-open + .site-menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .is-open .site-menu { transform: translateY(0); }
+  body:has(.site-header.is-open) { overflow: hidden; }
 }
-@media (prefers-reduced-motion: reduce) { .nav-toggle span { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle span, .site-menu, .site-menu-backdrop { transition: none; }
+}
 
 @media (max-width: 1350px) { .site-header nav { gap: clamp(0.75rem, 1.35vw, 2rem); } }
 @media (max-width: 1250px) { .bpm { display: none; } }
@@ -372,7 +402,7 @@ a { color: inherit; }
 }
 .strip + .strip { margin-top: 0.08em; }
 .strip--acid { color: var(--acid); margin-left: clamp(0rem, 5vw, 5rem); }
-/* "Letters out." sits straight on the stripes, no box: a soft dark glow keeps it readable */
+/* The second line sits straight on the stripes with a soft dark glow. */
 .strip--acid {
   background: none;
   text-shadow: var(--echo), 0 0 0.35em rgb(5 5 6 / 0.85), 0 0 0.9em rgb(5 5 6 / 0.6);
@@ -642,6 +672,7 @@ a { color: inherit; }
   border-block-color: rgb(198 255 31 / 0.3);
 }
 .inside__vip h4 { color: var(--acid); }
+.inside__access { margin-top: 1rem; }
 .inside__next { margin-top: clamp(1.4rem, 3vw, 2rem); }
 .inside__next .btn {
   padding: 0.75rem clamp(0.75rem, 3vw, 1.25rem);
@@ -787,9 +818,13 @@ a { color: inherit; }
   font-size: min(6.5rem, 5.6cqi);
   line-height: 1;
   letter-spacing: -0.03em;
+  text-align: center;
   text-transform: uppercase;
   text-shadow: var(--echo);
   white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .footer__big { font-size: var(--footer-fit, min(6.5rem, 5.6cqi)); }
 }
 .site-footer nav {
   display: flex;
@@ -1223,13 +1258,13 @@ a { color: inherit; }
 }
 .chapters p:not(.todo) { color: var(--dim); }
 
-/* ---------- Spot Marty ---------- */
+/* ---------- Steps panels ---------- */
 
 .spot {
-  background: var(--acid);
+  background: linear-gradient(145deg, #b7ed2d, #a6d423 85%);
   color: var(--ink);
   padding: var(--section-y) var(--pad);
-  border-block: 3px solid var(--ink);
+  border-block: 1px solid #91b91e;
 }
 .spot .tag { color: var(--ink); }
 .spot .tag::before { color: var(--uv); }
@@ -1272,7 +1307,13 @@ a { color: inherit; }
 
 /* ---------- Tour dates (reuses the set-times rows) ---------- */
 
+.tour { container-type: inline-size; }
+.tour h2 {
+  font-size: min(6.65cqi, clamp(2.2rem, 4.5vw, 3.75rem));
+  white-space: nowrap;
+}
 .tour__been { margin-top: clamp(4rem, 9vw, 7rem); }
+.tour__been h3 { font-size: min(5.9cqi, 2.35rem); }
 .tour .sets__time { line-height: 1.1; }
 .tour .sets__time small {
   display: block;
@@ -1282,7 +1323,7 @@ a { color: inherit; }
 }
 .tour .sets li { align-items: center; }
 .tour .sets p { margin-top: 0.4rem; }
-.tour #upcoming .sets__kind { color: var(--ink); background: var(--acid); border-color: var(--acid); }
+.tour #upcoming .sets__kind { color: var(--acid); background: rgb(198 255 31 / 0.09); border-color: rgb(198 255 31 / 0.38); }
 .tour__empty { color: var(--dim); font-family: var(--mono); font-size: 0.9rem; }
 .tour__archive { margin-top: 0.75rem; }
 .tour__archive summary {
@@ -1297,7 +1338,7 @@ a { color: inherit; }
 .tour__archive[open] summary span:first-child { display: none; }
 
 @media (min-width: 861px) {
-  .story h2, .dance h2, .spot h2, .tour h2, .evidence h2, .evidence + .join h2 {
+  .story h2, .dance h2, .spot h2, .evidence h2, .evidence + .join h2 {
     font-size: clamp(2.2rem, 4.5vw, 3.75rem);
   }
   .story .section-head, .tour .section-head, .evidence .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
@@ -1306,7 +1347,6 @@ a { color: inherit; }
   .spot__steps span { font-size: 1.75rem; }
   .spot__fine { margin-top: 1.75rem; }
   .tour__been { margin-top: clamp(2rem, 4vw, 3.5rem); }
-  .tour__been h3 { font-size: clamp(1.3rem, 2.7vw, 2.15rem); }
   .tour :is(#been, #been-earlier) li { padding-block: 1rem; }
 }
 
@@ -1372,6 +1412,7 @@ a { color: inherit; }
   .spot__fine { margin-top: 1.35rem; }
   .tour__been { margin-top: 2rem; }
   .tour .sets li { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding-block: 1rem; }
+  .tour .sets h3 { font-size: min(5.3cqi, 1.1rem); }
   .tour .sets__time { font-size: 0.9rem; }
   .tour .sets__time small { display: inline; margin-inline-start: 0.35em; letter-spacing: 0.08em; }
   .tour .sets__kind { grid-column: 1; }
@@ -1906,8 +1947,23 @@ body:has(.modal[open]) { overflow: hidden; }
   max-height: 85dvh;
   box-shadow: 6px 6px 0 var(--pink), 12px 12px 0 var(--uv);
 }
-.waitlist-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-.waitlist-modal__head .modal__close { position: static; margin: 0; min-height: 2.75rem; }
+.waitlist-modal__head { padding-inline-end: 1.9rem; }
+.waitlist-modal__head .modal__close {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--acid);
+  font: 500 1.85rem/1 var(--body);
+}
+.waitlist-modal__head .modal__close:hover { background: rgb(198 255 31 / 0.12); }
 .waitlist-modal .signup { margin-top: 1.25rem; }
 .waitlist-modal .signup__row { display: grid; gap: 0.65rem; }
 .waitlist-modal .signup__msg { color: var(--acid); }
@@ -2148,7 +2204,7 @@ body:has(.modal[open]) { overflow: hidden; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgb(5 5 6 / 0.24) 20%, rgb(5 5 6 / 0.58) 100%);
+  background: radial-gradient(ellipse at center, rgb(5 5 6 / 0.19) 20%, rgb(5 5 6 / 0.46) 100%);
 }
 .flyer {
   position: relative;
@@ -2268,8 +2324,8 @@ body:has(.modal[open]) { overflow: hidden; }
 }
 .teaser .teaser__extras--vip { --extras-accent: var(--acid); border-style: dotted; }
 .teaser__extras span:first-child { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--extras-accent); margin-bottom: 0.4rem; }
-.teaser__access { color: var(--dim); font-size: 0.9rem; }
-.teaser__access a { color: var(--acid); text-underline-offset: 0.25em; }
+.inside__access, .teaser__access { color: var(--dim); font-size: 0.9rem; }
+.inside__access a, .teaser__access a { color: var(--acid); text-underline-offset: 0.25em; }
 
 /* the zine's chapters, laid out like the tracklist on the back of a record */
 .tracklist { background: var(--ink-2); border: 2px solid var(--line); border-top: 6px solid var(--cyan); padding: 1.5rem; }
@@ -2282,6 +2338,39 @@ body:has(.modal[open]) { overflow: hidden; }
 .tracklist__name { font-weight: 700; }
 .tracklist__description { margin-top: 0.15rem; font-size: 0.9em; color: var(--dim); }
 .tracklist__foot { margin-top: 1rem; font-size: 0.85rem; color: var(--dim); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal] > .reveal-pending { opacity: 0; }
+  [data-scroll-reveal="story"] > .reveal-in {
+    animation: story-reveal 440ms ease-out var(--reveal-delay, 0ms) backwards;
+  }
+  [data-scroll-reveal="matrix"] > .reveal-in { position: relative; overflow: clip; }
+  [data-scroll-reveal="matrix"] > .reveal-in > * {
+    animation: matrix-reveal 500ms steps(10, end) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-scroll-reveal="matrix"] > .reveal-in::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 4px, rgb(25 230 105 / 0.12) 4px 5px),
+      linear-gradient(180deg, transparent 55%, rgb(25 230 105 / 0.15) 94%, rgb(25 230 105 / 0.72) 98%, transparent 100%);
+    animation: matrix-scan 500ms linear var(--reveal-delay, 0ms) both;
+  }
+}
+@keyframes story-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes matrix-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes matrix-scan {
+  from { opacity: 0; transform: translateY(-100%); }
+  15%, 70% { opacity: 1; }
+  to { opacity: 0; transform: translateY(0); }
+}
 
 .drop-callout {
   display: flex;
@@ -2312,8 +2401,8 @@ body:has(.modal[open]) { overflow: hidden; }
   .teaser { grid-template-columns: minmax(0, 36rem); }
 }
 @media (max-width: 480px) {
-  .flyer-hero { padding-inline: clamp(1.45rem, 7.5vw, 2.15rem); }
-  .flyer { transform: none; padding: 3rem 0.9rem 1.05rem; box-shadow: 5px 5px 0 var(--pink), 10px 10px 0 var(--uv), 15px 15px 0 var(--cyan); }
+  .flyer-hero { padding-inline: clamp(1.7rem, 9vw, 2.55rem); }
+  .flyer { transform: none; padding: 2.8rem 0.9rem 1.05rem; box-shadow: 5px 5px 0 var(--pink), 10px 10px 0 var(--uv), 15px 15px 0 var(--cyan); }
   .flyer h1 { font-size: clamp(2rem, 10vw, 3rem); }
   .flyer__presents { font-size: 0.65rem; letter-spacing: 0.2em; }
   .flyer__sticker { width: 4rem; height: 4rem; top: -1.15rem; right: 0.35rem; }
