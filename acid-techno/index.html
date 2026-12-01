@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=71">
-  <link rel="stylesheet" href="acid.css?v=3">
-  <script defer src="acid.js?v=5"></script>
+  <link rel="stylesheet" href="acid.css?v=5">
+  <script defer src="acid.js?v=7"></script>
 </head>
 <body class="acid-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,12 +37,12 @@
         <div class="lab-scope__label">
           <ul class="lab-scope__legend" aria-label="Waveform legend">
             <li class="lab-scope__bass">Bass</li>
-            <li class="lab-scope__drums">Drums</li>
+            <li class="lab-scope__drums">Drums + vocal</li>
           </ul>
           <span id="scope-status">Stopped</span>
         </div>
         <canvas id="acid-scope" width="720" height="300" aria-hidden="true"></canvas>
-        <details class="lab-detail"><summary>What am I looking at?</summary><p>The green line shows the bass and the pink line shows the drums. A flat line means that part is silent. Play the bass loop first, then load a starter beat to see the drum hits show up on their own line.</p></details>
+        <details class="lab-detail"><summary>What am I looking at?</summary><p>The green line shows the bass. The pink line shows the drums and vocal stabs. A flat line means that part is silent.</p></details>
         <details class="lab-detail"><summary>Playing but no sound?</summary><p>Turn up the lab’s Volume and your phone’s media volume while the loop plays. On an iPhone, try turning off Silent Mode and opening the page directly in Safari. If you see the bass signal moving, check where your phone is sending the audio, such as Bluetooth headphones.</p></details>
       </div>
     </section>
@@ -68,6 +68,16 @@
           <dt>Volume</dt><dd>Turn the whole lab up or down. It does not change what you have programmed.</dd>
           <dt>Reset demo</dt><dd>Bring back the original acid example in the editor. Your saved sections stay in the track.</dd>
         </dl></details>
+
+        <div class="lab-presets" role="group" aria-labelledby="preset-grooves">
+          <h3 id="preset-grooves">Preset grooves</h3>
+          <p class="lab-hint">Pick a groove to load and play it. You can edit every step.</p>
+          <div class="lab-presets__buttons">
+            <button class="lab-btn" type="button" data-preset="floor">Four to the Floor</button>
+            <button class="lab-btn" type="button" data-preset="stabs">Offbeat Stabs</button>
+            <button class="lab-btn" type="button" data-preset="afterhours">Afterhours</button>
+          </div>
+        </div>
 
         <div class="lab-circuit">
           <fieldset class="lab-module lab-module--osc">
@@ -153,16 +163,22 @@
           </div>
           <p class="lab-hint" id="drum-help">Tap a step to place or remove a hit. Hits in the same column play together.</p>
           <div id="drum-lanes" aria-describedby="drum-help"></div>
-          <details class="lab-detail"><summary>Drum sounds, swing, and layering</summary><dl>
+          <details class="lab-detail"><summary>Drums, vocal stabs, and swing</summary><dl>
             <dt>Kick</dt><dd>The low thump that anchors the beat. Try steps 1, 5, 9, and 13, one kick at the start of each beat.</dd>
             <dt>Snare</dt><dd>A short, sharp crack. Try steps 5 and 13, the second and fourth beats, for a backbeat.</dd>
             <dt>Clap</dt><dd>A snappy burst that sounds like hands clapping together. Put it on the snare steps for a thicker hit, or move it to a gap for a little surprise.</dd>
             <dt>Closed hi-hat</dt><dd>A short, tight tick. Try steps 2, 4, 6, and 8 to hear it between the bigger hits.</dd>
             <dt>Open hi-hat</dt><dd>A brighter, longer hiss. Try steps 3, 7, 11, and 15, halfway between the kicks.</dd>
+            <dt>Ah vocal</dt><dd>A short, chopped vocal stab. Put it between kicks, or try two steps in a row for an “ah-ah” rhythm.</dd>
             <dt>Swing</dt><dd>50% spaces the steps evenly. Turn it up to delay every second step a little. The bass and drums swing together.</dd>
             <dt>Layer</dt><dd>Any drum step can play with the bass or another drum. Use the on checkbox to hear the pattern with or without that drum. Muting keeps its steps ready to bring back.</dd>
             <dt>Starter beat</dt><dd>Fills the drum lanes with a ready-made groove and sets swing to 56%. Your bass notes stay where you put them.</dd>
           </dl></details>
+        </section>
+        <section class="lab-mixer" aria-labelledby="mixer-title">
+          <div class="lab-sequence__head"><h3 id="mixer-title">Mixer</h3></div>
+          <div class="lab-mixer__channels" id="mixer-channels"></div>
+          <details class="lab-detail"><summary>How do I balance the sounds?</summary><p>Each slider adjusts one sound. Start at 100%, turn quiet parts up, or pull louder parts down to give the rest room. At 0%, that part is silent. The main Volume slider controls the whole mix.</p></details>
         </section>
         <p class="lab-feedback" id="audio-feedback" role="status"></p>
         <noscript><p class="lab-feedback">Enable JavaScript to play the synth and edit the pattern.</p></noscript>
@@ -185,7 +201,7 @@
         <p class="lab-empty" id="empty-track">Your saved sections will appear here in playing order.</p>
         <p class="lab-feedback" id="track-feedback" role="status"></p>
         <details class="lab-detail"><summary>Saving, repeats, and playing the track</summary><dl>
-          <dt>Save as new section</dt><dd>Take a snapshot of the current notes, drums, synth settings, and loop length. Sections are saved in this browser.</dd>
+          <dt>Save as new section</dt><dd>Take a snapshot of the current notes, drums, synth settings, mixer levels, and loop length. Sections are saved in this browser.</dd>
           <dt>Load and update</dt><dd>Load a section into the editor to hear or change it. Use Update beside that section to replace it with what is currently in the editor. Save as new section makes a separate version.</dd>
           <dt>Order and repeats</dt><dd>Use the arrows to move a section earlier or later. Repeats is how many times its loop plays before the next section starts.</dd>
           <dt>Play track</dt><dd>Hear the saved sections in order at the current tempo. The track stops after the last section.</dd>

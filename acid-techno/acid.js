@@ -18,17 +18,42 @@ const demo = {
   rests: [3, 7, 11, 14], accents: [0, 4, 9, 12], slides: [1, 4, 8, 12],
   cutoff: 36, resonance: 82, attack: 8, envelopeAmount: 72, decay: 38, accent: 67, "sub-level": 0, length: 16,
 };
+const starterBeat = {
+  kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12, 15],
+  "closed-hat": [1, 3, 5, 7, 9, 11, 13, 15], "open-hat": [2, 6, 10, 14],
+};
 const presets = {
   filter: { ...demo, cutoff: 35, resonance: 15, envelopeAmount: 30 },
   repeat: { ...demo, length: 4, rests: [] },
   rhythm: { ...demo, pitches: Array(16).fill(36), rests: [1, 4, 7, 8, 10, 13], slides: [], drums: { kick: [0, 4, 8, 12] } },
   bassline: { ...demo, pitches: Array(16).fill(36), slides: [], length: 8 },
+  floor: {
+    ...demo, swing: 54, "sub-level": 22,
+    drums: { ...starterBeat, clap: [4, 12], "ah-vocal": [6, 14] },
+  },
+  stabs: {
+    ...demo, tempo: 143, swing: 58, wave: "square", cutoff: 44, decay: 29,
+    pitches: [38, 38, 50, 45, 41, 38, 48, 38, 38, 45, 46, 45, 53, 50, 41, 36],
+    rests: [3, 8, 14], accents: [0, 2, 6, 10, 12, 15], slides: [1, 4, 9, 12],
+    drums: { ...starterBeat, "closed-hat": [1, 3, 5, 9, 11, 14, 15], "ah-vocal": [3, 6, 7, 14, 15] },
+  },
+  afterhours: {
+    ...demo, tempo: 147, swing: 56, cutoff: 30, resonance: 91, decay: 62, "sub-level": 32,
+    pitches: [41, 41, 53, 44, 41, 48, 51, 48, 41, 44, 53, 46, 39, 51, 48, 44],
+    rests: [4, 11], accents: [0, 3, 6, 9, 12, 14], slides: [1, 5, 8, 13, 15],
+    drums: {
+      ...starterBeat, kick: [0, 4, 8, 12, 15], snare: [4, 10, 12], clap: [4, 12, 13],
+      "closed-hat": [1, 2, 3, 5, 7, 9, 11, 13, 14], "open-hat": [6, 10, 15], "ah-vocal": [4, 7, 10, 11, 15],
+    },
+  },
 };
 
 const steps = [];
-const drumLabels = { kick: "Kick", snare: "Snare", clap: "Clap", "closed-hat": "Closed hi-hat", "open-hat": "Open hi-hat" };
+const drumLabels = { kick: "Kick", snare: "Snare", clap: "Clap", "closed-hat": "Closed hi-hat", "open-hat": "Open hi-hat", "ah-vocal": "Ah vocal" };
 const drumNames = Object.keys(drumLabels);
 const drums = {};
+const defaultLevels = Object.fromEntries(["bass", ...drumNames].map((name) => [name, 100]));
+const levels = { ...defaultLevels };
 let selected = 0;
 let wave = "sawtooth";
 let subWave = "sine";
@@ -118,6 +143,40 @@ const drumLanes = Object.fromEntries(drumNames.map((name) => {
   return [name, { lane, mute, buttons }];
 }));
 
+const mixerControls = Object.fromEntries(Object.entries({ bass: "Bass", ...drumLabels }).map(([name, label]) => {
+  const channel = document.createElement("div");
+  const title = document.createElement("label");
+  const slider = document.createElement("input");
+  const value = document.createElement("output");
+  channel.className = name === "bass" ? "lab-mixer__channel" : `lab-mixer__channel lab-drum--${name}`;
+  slider.id = `mix-${name}`;
+  slider.type = "range";
+  slider.min = "0";
+  slider.max = "150";
+  slider.setAttribute("aria-label", `${label} level`);
+  title.htmlFor = slider.id;
+  title.textContent = label;
+  value.setAttribute("for", slider.id);
+  value.setAttribute("aria-hidden", "true");
+  slider.addEventListener("input", () => {
+    levels[name] = Number(slider.value);
+    value.value = `${slider.value}%`;
+    slider.setAttribute("aria-valuetext", value.value);
+  });
+  channel.append(title, value, slider);
+  byId("mixer-channels").append(channel);
+  return [name, { slider, value }];
+}));
+
+function setLevels(saved) {
+  for (const [name, { slider, value }] of Object.entries(mixerControls)) {
+    slider.value = Number.isFinite(saved?.[name]) ? saved[name] : defaultLevels[name];
+    levels[name] = Number(slider.value);
+    value.value = `${slider.value}%`;
+    slider.setAttribute("aria-valuetext", value.value);
+  }
+}
+
 function renderDrums() {
   const length = Number(controls.length.value);
   drumNames.forEach((name) => {
@@ -147,10 +206,7 @@ function setSwing(value) {
 
 controls.swing.addEventListener("input", () => setSwing(controls.swing.value));
 byId("starter-beat").addEventListener("click", () => {
-  setDrumHits({
-    kick: [0, 4, 8, 12], snare: [4, 12], clap: [4, 12, 15],
-    "closed-hat": [1, 3, 5, 7, 9, 11, 13, 15], "open-hat": [2, 6, 10, 14],
-  });
+  setDrumHits(starterBeat);
   setSwing(56);
 });
 
@@ -233,7 +289,7 @@ function readPattern() {
   tone.wave = wave;
   tone.subWave = subWave;
   tone.envelopeAmount = envelopeAmount;
-  return { steps, drums, tone, length: Number(controls.length.value), bass: controls["bass-on"].checked, swing: Number(controls.swing.value) };
+  return { steps, drums, tone, levels, length: Number(controls.length.value), bass: controls["bass-on"].checked, swing: Number(controls.swing.value) };
 }
 
 function loadPattern(pattern) {
@@ -244,6 +300,7 @@ function loadPattern(pattern) {
   setSwing(pattern.swing ?? straightSwing);
   controls.length.value = pattern.length;
   controls["bass-on"].checked = pattern.bass;
+  setLevels(pattern.levels);
   setOscillators(pattern.tone.wave, pattern.tone.subWave);
   selected = 0;
   renderTone();
@@ -260,11 +317,12 @@ function applyPreset(preset) {
   })));
   toneKeys.forEach((key) => { controls[key].value = preset[key]; });
   envelopeAmount = preset.envelopeAmount;
-  setSwing(straightSwing);
+  setSwing(preset.swing ?? straightSwing);
   controls.length.value = preset.length;
   controls["bass-on"].checked = true;
-  controls.tempo.value = 138;
-  setOscillators();
+  controls.tempo.value = preset.tempo ?? 138;
+  setLevels();
+  setOscillators(preset.wave);
   selected = 0;
   renderTone();
   renderSteps();
@@ -286,6 +344,7 @@ function initAudio() {
 
 let mix;
 let noiseBuffer;
+let vocalWave;
 controls.volume.addEventListener("input", () => {
   if (output) output.gain.setTargetAtTime(Number(controls.volume.value) / 100 * 0.72, context.currentTime, 0.025);
 });
@@ -320,38 +379,38 @@ function createRun(track) {
   };
 }
 
-function kickAt(bus, time) {
+function kickAt(bus, time, level) {
   const osc = context.createOscillator();
   const gain = context.createGain();
   osc.frequency.setValueAtTime(175, time);
   osc.frequency.exponentialRampToValueAtTime(56, time + 0.045);
   osc.frequency.exponentialRampToValueAtTime(42, time + 0.17);
   gain.gain.setValueAtTime(0, time);
-  gain.gain.linearRampToValueAtTime(0.46, time + 0.002);
-  gain.gain.exponentialRampToValueAtTime(0.22, time + 0.055);
+  gain.gain.linearRampToValueAtTime(0.46 * level, time + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.22 * level, time + 0.055);
   gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
   osc.connect(gain).connect(bus);
   osc.start(time);
   osc.stop(time + 0.24);
-  drumNoiseAt(bus, time, 2500, 0.019, 0.13, [0]);
+  drumNoiseAt(bus, time, 2500, 0.019, 0.13 * level, [0]);
 }
 
-function snareAt(bus, time) {
-  drumNoiseAt(bus, time, 1900, 0.15, 0.36, [0]);
+function snareAt(bus, time, level) {
+  drumNoiseAt(bus, time, 1900, 0.15, 0.48 * level, [0]);
   const body = context.createOscillator();
   const gain = context.createGain();
   body.type = "triangle";
   body.frequency.setValueAtTime(210, time);
   body.frequency.exponentialRampToValueAtTime(105, time + 0.08);
   gain.gain.setValueAtTime(0, time);
-  gain.gain.linearRampToValueAtTime(0.12, time + 0.002);
+  gain.gain.linearRampToValueAtTime(0.16 * level, time + 0.002);
   gain.gain.exponentialRampToValueAtTime(0.001, time + 0.10);
   body.connect(gain).connect(bus);
   body.start(time);
   body.stop(time + 0.11);
 }
 
-function drumNoiseAt(bus, time, frequency, length, level, bursts) {
+function makeNoiseSource() {
   if (!noiseBuffer) {
     noiseBuffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.25), context.sampleRate);
     const samples = noiseBuffer.getChannelData(0);
@@ -359,6 +418,11 @@ function drumNoiseAt(bus, time, frequency, length, level, bursts) {
   }
   const noise = context.createBufferSource();
   noise.buffer = noiseBuffer;
+  return noise;
+}
+
+function drumNoiseAt(bus, time, frequency, length, level, bursts) {
+  const noise = makeNoiseSource();
   const band = context.createBiquadFilter();
   band.type = "bandpass";
   band.frequency.value = frequency;
@@ -376,16 +440,69 @@ function drumNoiseAt(bus, time, frequency, length, level, bursts) {
   noise.stop(time + length + 0.005);
 }
 
+function ahVocalAt(bus, time, level) {
+  // Soft glottal harmonics, two slightly detuned takes, and a short breath at the onset.
+  if (!vocalWave) {
+    const harmonics = Float32Array.from({ length: 33 }, (_, n) => n ? 1 / n ** 1.15 : 0);
+    vocalWave = context.createPeriodicWave(new Float32Array(harmonics.length), harmonics);
+  }
+  const excitation = context.createGain();
+  for (const [pitch, volume, offset] of [[244, 0.76, 0], [254, 0.32, 0.007]]) {
+    const source = context.createOscillator();
+    const take = context.createGain();
+    const onset = time + offset;
+    source.setPeriodicWave(vocalWave);
+    source.frequency.setValueAtTime(pitch * 0.93, onset);
+    source.frequency.exponentialRampToValueAtTime(pitch, onset + 0.025);
+    source.frequency.exponentialRampToValueAtTime(pitch * 0.91, onset + 0.092);
+    take.gain.value = volume;
+    source.connect(take).connect(excitation);
+    source.start(onset);
+    source.stop(time + 0.138);
+  }
+  const breath = makeNoiseSource();
+  const breathGain = context.createGain();
+  breathGain.gain.setValueAtTime(0, time);
+  breathGain.gain.linearRampToValueAtTime(0.22, time + 0.006);
+  breathGain.gain.linearRampToValueAtTime(0.04, time + 0.029);
+  breathGain.gain.linearRampToValueAtTime(0, time + 0.082);
+  breath.connect(breathGain).connect(excitation);
+  breath.start(time);
+  breath.stop(time + 0.082);
+
+  // Moving formants give the stab a short opening vowel and a cut-off tail.
+  const amp = context.createGain();
+  amp.gain.setValueAtTime(0, time);
+  amp.gain.linearRampToValueAtTime(0.75 * level, time + 0.015);
+  amp.gain.linearRampToValueAtTime(0.56 * level, time + 0.064);
+  amp.gain.linearRampToValueAtTime(0, time + 0.129);
+  amp.connect(bus);
+  for (const [start, peak, end, resonance, volume] of [
+    [620, 860, 730, 4, 1], [1530, 1270, 1340, 5, 0.76], [2630, 2860, 2650, 7, 0.58],
+  ]) {
+    const formant = context.createBiquadFilter();
+    formant.type = "bandpass";
+    formant.frequency.setValueAtTime(start, time);
+    formant.frequency.linearRampToValueAtTime(peak, time + 0.027);
+    formant.frequency.linearRampToValueAtTime(end, time + 0.112);
+    formant.Q.value = resonance;
+    const blend = context.createGain();
+    blend.gain.value = volume;
+    excitation.connect(formant).connect(blend).connect(amp);
+  }
+}
+
 const drumVoices = {
   kick: kickAt,
   snare: snareAt,
-  clap: (bus, time) => drumNoiseAt(bus, time, 1550, 0.17, 0.32, [0, 0.012, 0.024, 0.038]),
-  "closed-hat": (bus, time) => drumNoiseAt(bus, time, 9200, 0.044, 0.22, [0]),
-  "open-hat": (bus, time) => drumNoiseAt(bus, time, 7600, 0.215, 0.19, [0]),
+  clap: (bus, time, level) => drumNoiseAt(bus, time, 1550, 0.17, 0.46 * level, [0, 0.012, 0.024, 0.038]),
+  "closed-hat": (bus, time, level) => drumNoiseAt(bus, time, 9200, 0.044, 0.25 * level, [0]),
+  "open-hat": (bus, time, level) => drumNoiseAt(bus, time, 7600, 0.215, 0.22 * level, [0]),
+  "ah-vocal": ahVocalAt,
 };
 const rest = { on: false };
 
-function scheduleNote(voice, time, duration, step, next, tone) {
+function scheduleNote(voice, time, duration, step, next, tone, level) {
   const gain = voice.vca.gain;
   const frequency = voice.oscillator.frequency;
   const subFrequency = voice.subOscillator.frequency;
@@ -428,7 +545,7 @@ function scheduleNote(voice, time, duration, step, next, tone) {
     cutoff.exponentialRampToValueAtTime(peak, peakTime);
     cutoff.setTargetAtTime(base, peakTime, decay);
   }
-  gain.setTargetAtTime(0.19 + accent * 0.12, time, 0.004);
+  gain.setTargetAtTime((0.19 + accent * 0.12) * level, time, 0.004);
   if (!holdNext) gain.setTargetAtTime(0, time + duration * 0.73, 0.009);
   voice.lastPitch = step.pitch;
 }
@@ -459,10 +576,12 @@ function schedule(voice) {
     const lastRepeat = section && next === 0 && voice.repeats + 1 === section.repeats;
     const nextStep = lastRepeat ? rest : pattern.steps[next];
     const time = voice.nextTime;
-    scheduleNote(voice, time, duration, pattern.bass ? pattern.steps[index] : rest, pattern.bass ? nextStep : rest, pattern.tone);
+    const bassLevel = patternLevel(pattern, "bass");
+    scheduleNote(voice, time, duration, pattern.bass ? pattern.steps[index] : rest, pattern.bass ? nextStep : rest, pattern.tone, bassLevel);
     drumNames.forEach((name) => {
       const drum = pattern.drums[name];
-      if (drum.on && drum.hits[index]) drumVoices[name](voice.drumAnalyser, time);
+      const level = patternLevel(pattern, name);
+      if (level > 0 && drum.on && drum.hits[index]) drumVoices[name](voice.drumAnalyser, time, level);
     });
     voice.visual.push({ index, time, section });
     voice.index = next;
@@ -477,6 +596,11 @@ function schedule(voice) {
       }
     }
   }
+}
+
+function patternLevel(pattern, name) {
+  const level = pattern.levels?.[name];
+  return Number.isFinite(level) ? Math.min(150, Math.max(0, level)) / 100 : 1;
 }
 
 function updateTransport() {
@@ -642,8 +766,10 @@ document.querySelectorAll("[data-preset]").forEach((button) => {
     stop();
     applyPreset(presets[button.dataset.preset]);
     start();
-    byId("instrument-title").focus({ preventScroll: true });
-    byId("instrument").scrollIntoView({ block: "start" });
+    if (!button.closest("#instrument")) {
+      byId("instrument-title").focus({ preventScroll: true });
+      byId("instrument").scrollIntoView({ block: "start" });
+    }
   });
 });
 byId("reset").addEventListener("click", () => {

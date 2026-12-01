@@ -179,6 +179,10 @@
 .acid-page input[type="checkbox"], .acid-page input[type="radio"] { width: 1.05rem; height: 1.05rem; }
 .lab-volume input { width: 5.5rem; }
 .lab-reset { margin-left: auto; }
+.lab-presets { margin-top: 1.35rem; }
+.lab-presets h3 { font-size: 1rem; }
+.lab-presets .lab-hint { margin-top: 0.35rem; }
+.lab-presets__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
 
 .lab-circuit {
   display: grid;
@@ -307,6 +311,7 @@
 .lab-drum--clap { --drum-color: #c5a9ff; }
 .lab-drum--closed-hat { --drum-color: #c6ff1f; }
 .lab-drum--open-hat { --drum-color: #ffd36e; }
+.lab-drum--ah-vocal { --drum-color: #7ef1ee; }
 .lab-drum__toggle {
   display: flex;
   align-items: center;
@@ -335,6 +340,38 @@
 .lab-drum.is-muted .lab-steps { opacity: 0.67; }
 .lab-drum__step.is-playing { outline: 1px solid var(--white); outline-offset: -3px; background: #32244d; color: var(--white); }
 .lab-drum__step.is-playing[aria-pressed="true"] { background: var(--drum-color); color: #130c1d; }
+
+.lab-mixer {
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--lab-line);
+}
+.lab-mixer__channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  gap: 0.55rem;
+}
+.lab-mixer__channel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.15rem 0.35rem;
+  padding: 0.55rem 0.65rem 0.35rem;
+  border: 1px solid var(--lab-line);
+  background: #100c19;
+  color: var(--drum-color, var(--acid));
+  font: 500 0.72rem/1.35 var(--mono);
+}
+.lab-mixer__channel output { font-variant-numeric: tabular-nums; }
+.lab-mixer__channel input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 1.75rem;
+  margin: 0;
+  accent-color: currentColor;
+  color: inherit;
+}
 
 .lab-arrange-controls, .lab-section-actions {
   display: flex;
