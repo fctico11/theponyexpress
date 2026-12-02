@@ -169,9 +169,9 @@ function bindWaitlist(form, onSuccess) {
   document.fonts.ready.then(fit);
 })();
 
-// Reveal each marked list entry the first time it scrolls into view.
-(function revealLists() {
-  const rows = document.querySelectorAll("[data-scroll-reveal] > li");
+// Reveal each marked list entry or ticket the first time it scrolls into view.
+(function revealOnScroll() {
+  const rows = document.querySelectorAll("[data-scroll-reveal] > :is(li, article)");
   if (!rows.length || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   function makeObserver(stagger, options) {
@@ -192,6 +192,12 @@ function bindWaitlist(form, onSuccess) {
     row.classList.add("reveal-pending");
     const rowObserver = row.parentElement.dataset.scrollReveal === "set-times" ? lineupObserver : observer;
     rowObserver.observe(row);
+    if (row.matches(".ticket")) {
+      row.addEventListener("focusin", () => {
+        row.classList.remove("reveal-pending", "reveal-in");
+        rowObserver.unobserve(row);
+      }, { once: true });
+    }
   });
 })();
 

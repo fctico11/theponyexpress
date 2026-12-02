@@ -317,7 +317,7 @@ a { color: inherit; }
 .site-menu > a {
   display: flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 3rem;
   padding: 0.65rem 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--display);
@@ -2199,6 +2199,28 @@ body:has(.modal[open]) { overflow: hidden; }
   transform: rotate(14deg);
   box-shadow: 0 0 0 4px rgb(5 5 6 / 0.6), inset 0 0 0 2px rgb(5 5 6 / 0.6);
   opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tickets__list > .ticket.reveal-in {
+    animation: ticket-print 460ms cubic-bezier(0.22, 0.7, 0.28, 1) var(--ticket-delay, 0ms) backwards;
+  }
+  .ticket.reveal-in .ticket__stamp {
+    animation: ticket-stamp-land 340ms ease-out calc(var(--ticket-delay, 0ms) + 440ms) backwards;
+  }
+}
+@media (min-width: 861px) {
+  .ticket--vip { --ticket-delay: 85ms; }
+}
+@keyframes ticket-print {
+  from { opacity: 0; translate: 0 28px; clip-path: inset(55% -4rem -4rem); }
+  55% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; clip-path: inset(-4rem); }
+}
+@keyframes ticket-stamp-land {
+  from { opacity: 0; transform: rotate(21deg) scale(1.24); }
+  55% { opacity: 0.9; transform: rotate(12deg) scale(0.96); }
+  to { opacity: 0.9; transform: rotate(14deg) scale(1); }
 }
 
 .tickets__fine { margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; max-width: 70rem; text-align: center; color: var(--dim); font-size: 0.9rem; }
