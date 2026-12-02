@@ -307,34 +307,40 @@ a { color: inherit; }
   max-height: calc(100dvh - 4rem);
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  padding: 0.5rem var(--pad) 1.5rem;
+  padding: 0.25rem var(--pad) 0.45rem;
   background: var(--ink);
   border-top: 1px solid var(--line);
   border-bottom: 2px solid var(--acid);
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.6);
 }
 .site-menu-backdrop { display: none; }
-.site-menu a {
-  padding: 1rem 0;
+.site-menu > a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--display);
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
 }
 .site-menu a:hover, .site-menu a:focus-visible { color: var(--acid); }
 .site-menu a[aria-current="page"] { color: var(--pink); }
-.site-menu a:has(.social-icon) {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding-block: 0.7rem;
-  font: 500 0.85rem var(--mono);
+.site-menu .nav-socials { gap: 0.45rem; padding-top: 0.3rem; }
+.site-menu .nav-social {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   color: var(--acid);
 }
+.site-menu .nav-social:is(:hover, :focus-visible) { color: var(--pink); }
+.site-menu .social-icon { width: 1.25rem; height: 1.25rem; }
 @media (max-width: 1000px) {
-  .nav-socials { display: none; }
+  .site-header nav .nav-socials { display: none; }
   .nav-toggle { display: inline-flex; }
   .site-menu, .site-menu-backdrop {
     opacity: 0;

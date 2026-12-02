@@ -243,10 +243,8 @@ function bindWaitlist(form, onSuccess) {
   panel.id = "site-menu";
   panel.setAttribute("role", "navigation");
   panel.setAttribute("aria-label", "Menu");
-  nav.querySelectorAll("a").forEach((link) => {
-    const copy = link.cloneNode(true);
-    copy.removeAttribute("class");
-    panel.append(copy);
+  nav.querySelectorAll(":scope > a:not(.btn), :scope > .nav-socials").forEach((item) => {
+    panel.append(item.cloneNode(true));
   });
 
   const backdrop = document.createElement("div");
