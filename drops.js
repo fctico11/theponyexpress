@@ -44,6 +44,14 @@
     li.append(number, summary);
     list.append(li);
   });
+  const contents = $("drop-contents");
+  const items = cur.contents || [];
+  contents.hidden = items.length === 0;
+  contents.replaceChildren(...items.map(({ title, tagline }) => {
+    const card = el("section", "tracklist");
+    card.append(el("h3", "tracklist__head", title), el("p", "tracklist__tagline", tagline));
+    return card;
+  }));
   $("drop-extras").textContent = cur.extras;
   $("drop-vip-extras").textContent = cur.vipExtras || "";
   $("drop-vip").hidden = !cur.vipExtras;

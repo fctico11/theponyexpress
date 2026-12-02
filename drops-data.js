@@ -11,6 +11,7 @@
 //   blurb:    a few sentences on what it's about. Tease the theme, not the contents.
 //   zine:     optional tagline, intro and closer for the zine preview
 //   chapters: optional chapter titles or { title, description } entries
+//   contents: optional { title, tagline } cards for the rest of the envelope
 //   extras:   one line about the stickers, trinkets and art, without spoilers
 //   vipExtras: optional description of what VIP adds to GA
 //
@@ -28,7 +29,7 @@ window.DROPS = {
     blurb: [
       "Our first issue dives headfirst into acid techno and the kind of hypnotic beat that keeps you on the dancefloor all night long.",
     ],
-    extras: "An 8-page zine, an art print, stickers, and a few Founders Edition goodies we’re keeping under wraps.",
+    extras: "An 8-page zine, an art print, stickers, a letter, a side quest, and a few Founders Edition goodies we’re keeping under wraps.",
     vipExtras: "Everything in GA, plus two hand-strung kandi singles (one to keep, one to trade), a trinket from the Kandi Bag, and a perler.",
     zine: {
       tagline: "8 pages of underground goodness.",
@@ -38,7 +39,11 @@ window.DROPS = {
       { title: "The Sound", description: "Acid techno, the TB-303, and the art of the squelch." },
       { title: "The Scene", description: "Free parties, sound systems, and a rebellion powered by repetitive beats." },
       { title: "Tune In", description: "Handpicked tracks, legendary artists, and underground discoveries." },
-      { title: "Side Quest", description: "The rest? You’ll have to check your mailbox." },
+    ],
+    contents: [
+      { title: "Art Print & Stickers", tagline: "A flyer-style art print and stickers inspired by acid techno." },
+      { title: "Letter", tagline: "A note from one raver to another." },
+      { title: "Side Quest", tagline: "You’ll have to check your mailbox for this one." },
     ],
   },
 
